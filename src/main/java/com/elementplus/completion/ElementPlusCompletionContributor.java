@@ -90,8 +90,8 @@ public class ElementPlusCompletionContributor extends CompletionContributor {
         ElementPlusComponents.ComponentInfo component = ElementPlusComponents.COMPONENTS.get(tagName);
         
         if (component != null && component.attrs != null) {
-            for (String attr : component.attrs) {
-                LookupElementBuilder builder = LookupElementBuilder.create(":" + attr)
+            for (ElementPlusComponents.ComponentAttribute attr : component.attrs) {
+                LookupElementBuilder builder = LookupElementBuilder.create(":" + attr.name)
                         .withTypeText(tagName + " prop", true)
                         .withInsertHandler((context, item) -> {
                             context.getDocument().insertString(context.getSelectionEndOffset(), "=\"\"");
@@ -107,9 +107,9 @@ public class ElementPlusCompletionContributor extends CompletionContributor {
         ElementPlusComponents.ComponentInfo component = ElementPlusComponents.COMPONENTS.get(tagName);
         
         if (component != null && component.attrs != null) {
-            for (String attr : component.attrs) {
-                if (prefix.isEmpty() || attr.toLowerCase().startsWith(prefix.toLowerCase())) {
-                    LookupElementBuilder builder = LookupElementBuilder.create(attr)
+            for (ElementPlusComponents.ComponentAttribute attr : component.attrs) {
+                if (prefix.isEmpty() || attr.name.toLowerCase().startsWith(prefix.toLowerCase())) {
+                    LookupElementBuilder builder = LookupElementBuilder.create(attr.name)
                             .withTypeText(tagName + " prop", true)
                             .withInsertHandler((context, item) -> {
                                 context.getDocument().insertString(context.getSelectionEndOffset(), "=\"\"");
@@ -135,8 +135,8 @@ public class ElementPlusCompletionContributor extends CompletionContributor {
         ElementPlusComponents.ComponentInfo component = ElementPlusComponents.COMPONENTS.get(tagName);
         
         if (component != null && component.events != null) {
-            for (String event : component.events) {
-                LookupElementBuilder builder = LookupElementBuilder.create("@" + event)
+            for (ElementPlusComponents.ComponentEvent event : component.events) {
+                LookupElementBuilder builder = LookupElementBuilder.create("@" + event.name)
                         .withTypeText(tagName + " event", true)
                         .withInsertHandler((context, item) -> {
                             context.getDocument().insertString(context.getSelectionEndOffset(), "=\"\"");
@@ -156,8 +156,8 @@ public class ElementPlusCompletionContributor extends CompletionContributor {
             String tagName = entry.getKey();
             
             if (component.attrs != null) {
-                for (String attr : component.attrs) {
-                    String fullAttr = ":" + attr;
+                for (ElementPlusComponents.ComponentAttribute attr : component.attrs) {
+                    String fullAttr = ":" + attr.name;
                     if (!added.contains(fullAttr)) {
                         added.add(fullAttr);
                         
@@ -183,8 +183,8 @@ public class ElementPlusCompletionContributor extends CompletionContributor {
             String tagName = entry.getKey();
             
             if (component.events != null) {
-                for (String event : component.events) {
-                    String fullEvent = "@" + event;
+                for (ElementPlusComponents.ComponentEvent event : component.events) {
+                    String fullEvent = "@" + event.name;
                     if (!added.contains(fullEvent)) {
                         added.add(fullEvent);
                         

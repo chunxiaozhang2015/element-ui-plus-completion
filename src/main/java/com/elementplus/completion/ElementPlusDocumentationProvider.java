@@ -1,5 +1,6 @@
 package com.elementplus.completion;
 
+import com.elementplus.html.tags.specialized.TableTag;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.xml.XmlTag;
 import com.intellij.lang.documentation.AbstractDocumentationProvider;
@@ -79,33 +80,29 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
         }
 
 
-        List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 9, 10);
-        sb.append(table(
-                tbody(
-                        each(numbers, i -> tr(
-                                each(numbers, j -> td(
-                                        String.valueOf(i * j)
-                                ))
-                        ))
-                )).toString());
 
         if (component.attrs != null && !component.attrs.isEmpty()) {
             sb.append(p("Properties:").toString());
             sb.append(hr().toString());
-            table(tbody(each(component.attrs, attr -> tr(attr)))).toString();
-            for (String attr : component.attrs) {
-                sb.append("  :").append(attr).append(" - String/Boolean\n");
-            }
-            sb.append("\n");
+            TableTag table1 = table(tbody(th("名称"), th("描述")));
+            table1.with(each(component.attrs, attr -> tr(td(attr.name).withStyle("border: 1px solid black;border-collapse: collapse;"),
+                    td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;")))).withStyle("border: 1px solid black;border-collapse: collapse;");
+            sb.append(table1.toString());
+
+
+//            sb.append(table(tbody(each(component.attrs, attr -> tr(td(attr.name).withStyle("border: 1px solid black;border-collapse: collapse;"),
+//                            td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;"))))
+//            sb.append(table(tbody(each(component.attrs, attr -> tr(td(attr.name).withStyle("border: 1px solid black;border-collapse: collapse;"),
+//                    td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;"))))).withStyle("border: 1px solid black;border-collapse: collapse;").toString());
         }
 
-        if (component.events != null && !component.events.isEmpty()) {
-            sb.append("<b>Events:</b>\n");
-            for (String event : component.events) {
-                sb.append("  @").append(event).append(" - Function\n");
-            }
-            sb.append("\n");
-        }
+//        if (component.events != null && !component.events.isEmpty()) {
+//            sb.append("<b>Events:</b>\n");
+//            for (String event : component.events) {
+//                sb.append("  @").append(event).append(" - Function\n");
+//            }
+//            sb.append("\n");
+//        }
 
         return sb.toString();
     }
