@@ -6,8 +6,13 @@ import com.intellij.lang.documentation.AbstractDocumentationProvider;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import static com.elementplus.html.TagCreator.*;
+
 
 public class ElementPlusDocumentationProvider extends AbstractDocumentationProvider {
 
@@ -19,63 +24,81 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
         if (element instanceof XmlTag) {
             XmlTag tag = (XmlTag) element;
             String tagName = tag.getName();
-            
+
             if (tagName != null && tagName.startsWith("el-")) {
                 return buildHoverHtml(tagName);
             }
         }
-        
+
         String tagName = findElTagFromContext(element);
         if (tagName != null) {
             return buildHoverHtml(tagName);
         }
-        
+
         return null;
     }
 
     private String findElTagFromContext(PsiElement element) {
         PsiElement file = element.getContainingFile();
         if (file == null) return null;
-        
+
         String fileText = file.getText();
         int offset = element.getTextRange().getStartOffset();
-        
+
         if (offset > fileText.length()) return null;
-        
+
         String beforeCursor = fileText.substring(0, offset);
         Matcher matcher = EL_TAG_PATTERN.matcher(beforeCursor);
         String lastTag = null;
-        
+
         while (matcher.find()) {
             lastTag = matcher.group(1);
         }
-        
+
         return lastTag;
     }
 
     private String buildHoverHtml(String tagName) {
         ElementPlusComponents.ComponentInfo component = ElementPlusComponents.COMPONENTS.get(tagName);
-        
+
         if (component == null) {
             return null;
         }
-        
+
         StringBuilder sb = new StringBuilder();
-        sb.append("<b>").append(component.name).append(" (").append(component.tag).append(")</b>\n\n");
-        
+
+
+        sb.append(b(component.name)).append(b("(")).append(b(component.tag)).append(b(")\n"));
+
+
+//        sb.append("<b>").append(component.name).append(" (").append(component.tag).append(")</b>\n\n");
+
         if (component.template != null && !component.template.isEmpty()) {
             sb.append("<b>Template:</b>\n");
             sb.append(component.template).append("\n\n");
         }
-        
+
+
+        List<Integer> numbers = Arrays.asList(1, 2, 3, 4, 5, 6, 7, 9, 10);
+        sb.append(table(
+                tbody(
+                        each(numbers, i -> tr(
+                                each(numbers, j -> td(
+                                        String.valueOf(i * j)
+                                ))
+                        ))
+                )).toString());
+
         if (component.attrs != null && !component.attrs.isEmpty()) {
-            sb.append("<b>Properties:</b>\n");
+            sb.append(p("Properties:").toString());
+            sb.append(hr().toString());
+            table(tbody(each(component.attrs, attr -> tr(attr)))).toString();
             for (String attr : component.attrs) {
                 sb.append("  :").append(attr).append(" - String/Boolean\n");
             }
             sb.append("\n");
         }
-        
+
         if (component.events != null && !component.events.isEmpty()) {
             sb.append("<b>Events:</b>\n");
             for (String event : component.events) {
@@ -83,7 +106,7 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
             }
             sb.append("\n");
         }
-        
+
         return sb.toString();
     }
 }

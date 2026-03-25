@@ -16,6 +16,9 @@ repositories {
     mavenCentral()
 }
 
+dependencies {
+}
+
 intellij {
     version = '2023.3'
     type = 'IC'
