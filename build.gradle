@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'org.jetbrains.intellij' version '1.17.4'
+}
+
+group 'com.elementplus'
+version '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+intellij {
+    version = '2023.3'
+    type = 'IC'
+    pluginName = 'Element Plus Completion'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+tasks.named('instrumentCode').configure {
+    enabled = false
+}
+
+patchPluginXml {
+    sinceBuild = ""
+    untilBuild = ""
+}

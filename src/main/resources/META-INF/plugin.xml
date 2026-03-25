@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<idea-plugin>
+    <id>com.elementplus.completion</id>
+    <name>Element Plus Completion</name>
+    <vendor>Iron</vendor>
+    <version>1.0.0</version>
+    <description>Element Plus UI 代码补全插件，自动弹出属性和事件列表，当鼠标移到标签上时，自动显示标签文档。</description>
+    <change-notes>首次发布</change-notes>
+    <idea-version since-build="222.*" until-build="999.999.*"/>
+    <depends>com.intellij.modules.lang</depends>
+    <depends>com.intellij.modules.xml</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <completion.contributor language="HTML"
+                                implementationClass="com.elementplus.completion.ElementPlusCompletionContributor"/>
+        <lang.documentationProvider language="HTML"
+                                    implementationClass="com.elementplus.completion.ElementPlusDocumentationProvider"/>
+    </extensions>
+</idea-plugin>
