@@ -80,13 +80,14 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
         }
 
 
-
         if (component.attrs != null && !component.attrs.isEmpty()) {
             sb.append(p("Properties:").toString());
             sb.append(hr().toString());
-            TableTag table1 = table(tbody(th("名称"), th("描述")));
+            TableTag table1 = table(tbody(th("名称"), th("描述"), th("默认值")));
             table1.with(each(component.attrs, attr -> tr(td(attr.name).withStyle("border: 1px solid black;border-collapse: collapse;"),
-                    td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;")))).withStyle("border: 1px solid black;border-collapse: collapse;");
+                            td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;"),
+                            td(attr.defaultValue).withStyle("border: 1px solid black;border-collapse: collapse;word-break: keep-all;"))))
+                    .withStyle("border: 1px solid black;border-collapse: collapse;width:100%");
             sb.append(table1.toString());
 
 

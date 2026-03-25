@@ -120,24 +120,24 @@ public class ElementPlusComponents {
         selectAttributes.add(new ComponentAttribute("filterable", "Select 组件是否可筛选", "boolean", "false"));
         selectAttributes.add(new ComponentAttribute("clearable", "是否可以清空选项", "boolean", "false"));
         selectAttributes.add(new ComponentAttribute("collapse-tags", "多选时是否将选中值按文字的形式展示", "boolean", "false"));
-        selectAttributes.add(new ComponentAttribute("multiple-limit", null, null, "false"));
-        selectAttributes.add(new ComponentAttribute("autocomplete", null, null, "false"));
-        selectAttributes.add(new ComponentAttribute("automatic-dropdown", null, null, "false"));
-        selectAttributes.add(new ComponentAttribute("filter-method", null, null, "false"));
-        selectAttributes.add(new ComponentAttribute("remote", null, null, "false"));
-        selectAttributes.add(new ComponentAttribute("remote-method", null, null, "false"));
-        selectAttributes.add(new ComponentAttribute("loading", null, null, "false"));
-        selectAttributes.add(new ComponentAttribute("loading-text", null, null, "-"));
-        selectAttributes.add(new ComponentAttribute("no-match-text", null, null, "-"));
-        selectAttributes.add(new ComponentAttribute("no-data-text", null, null, "-"));
-        selectAttributes.add(new ComponentAttribute("popper-class", null, null, "-"));
-        selectAttributes.add(new ComponentAttribute("popper-append-to-body", null, null, "-"));
-        selectAttributes.add(new ComponentAttribute("popper-width", null, null, "-"));
+        selectAttributes.add(new ComponentAttribute("multiple-limit", "multiple 属性设置为true时，代表多选场景下用户最多可以选择的项目数，为 0 则不限制", "number", "0"));
+        selectAttributes.add(new ComponentAttribute("autocomplete", "Select 输入框的原生 autocomplete 属性", "string", "off"));
+        selectAttributes.add(new ComponentAttribute("automatic-dropdown", "对于不可搜索的 Select，是否在输入框获得焦点后自动弹出选项菜单", "boolean", "false"));
+        selectAttributes.add(new ComponentAttribute("filter-method", "自定义筛选方法的第一个参数是当前输入的值。 只有当 filterable 设置为 true 时才会生效。", "Function(query: string) => void", "-"));
+        selectAttributes.add(new ComponentAttribute("remote", "其中的选项是否从服务器远程加载", "boolean", "false"));
+        selectAttributes.add(new ComponentAttribute("remote-method", "当输入值发生变化时触发的函数。 它的参数就是当前的输入值。 当filterable设置为 true 时才会生效", "Function(query: string) => void", "-"));
+        selectAttributes.add(new ComponentAttribute("loading", "是否正在从远程获取数据", "boolean", "false"));
+        selectAttributes.add(new ComponentAttribute("loading-text", "从服务器加载数据时显示的文本，默认为“Loading”", "string", "-"));
+        selectAttributes.add(new ComponentAttribute("no-match-text", "搜索条件无匹配时显示的文字，也可以使用 empty 插槽设置，默认是 “No matching data'”", "string", "-"));
+        selectAttributes.add(new ComponentAttribute("no-data-text", "无选项时显示的文字，也可以使用 empty 插槽设置自定义内容，默认是 “No data”", "string", "-"));
+        selectAttributes.add(new ComponentAttribute("popper-class", "为 Select 下拉菜单和标签提示设置自定义类名", "string", "-"));
+//        selectAttributes.add(new ComponentAttribute("popper-append-to-body", null, null, "-"));
+//        selectAttributes.add(new ComponentAttribute("popper-width", null, null, "-"));
 
 
         List<ComponentEvent> selectEvents = new ArrayList<>();
-        selectEvents.add(new ComponentEvent("change", null, null));
-        selectEvents.add(new ComponentEvent("visible-change", null, null));
+        selectEvents.add(new ComponentEvent("change", "值改变", "Function(value: string | number, evt?: Event) => void"));
+        selectEvents.add(new ComponentEvent("visible-change", "可视度改变", "Function(value: string | number, evt?: Event) => void"));
         selectEvents.add(new ComponentEvent("remove-tag", null, null));
         selectEvents.add(new ComponentEvent("clear", null, null));
         selectEvents.add(new ComponentEvent("focus", null, null));
@@ -147,9 +147,9 @@ public class ElementPlusComponents {
 
         // el-option
         List<ComponentAttribute> optionAttributes = new ArrayList<>();
-        optionAttributes.add(new ComponentAttribute("label", null, null, null));
-        optionAttributes.add(new ComponentAttribute("value", null, null, null));
-        optionAttributes.add(new ComponentAttribute("disabled", null, null, null));
+        optionAttributes.add(new ComponentAttribute("label", "标签", "string", "-"));
+        optionAttributes.add(new ComponentAttribute("value", "选项值", "string", "-"));
+        optionAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
 
         List<ComponentAttribute> OptionAttributes = new ArrayList<>();
 
@@ -157,38 +157,40 @@ public class ElementPlusComponents {
 
         // radio
         List<ComponentAttribute> radioButtonAttributes = new ArrayList<>();
-        radioButtonAttributes.add(new ComponentAttribute("label", null, null, null));
-        radioButtonAttributes.add(new ComponentAttribute("v-model", null, null, null));
-        radioButtonAttributes.add(new ComponentAttribute("disabled", null, null, null));
-        radioButtonAttributes.add(new ComponentAttribute("border", null, null, null));
-        radioButtonAttributes.add(new ComponentAttribute("size", null, null, null));
+        radioButtonAttributes.add(new ComponentAttribute("label", "单选框的 label 如果value没有值， label则作为value使用", "string/number/boolean", ":::"));
+        radioButtonAttributes.add(new ComponentAttribute("v-model", "选中项绑定值", "string/number/boolean", "-"));
+        radioButtonAttributes.add(new ComponentAttribute("disabled", "是否禁用单选框", "boolean", "false"));
+        radioButtonAttributes.add(new ComponentAttribute("border", "是否显示边框", "boolean", "false"));
+        radioButtonAttributes.add(new ComponentAttribute("size", "单选框的尺寸", "enum", "-"));
+        radioButtonAttributes.add(new ComponentAttribute("name", "原始 name 属性", "string", "-"));
+        radioButtonAttributes.add(new ComponentAttribute("value", "单选框的值", "string/number/boolean", ":::"));
 
         List<ComponentEvent> radioButtonEvents = new ArrayList<>();
-        radioButtonEvents.add(new ComponentEvent("change", null, null));
+        radioButtonEvents.add(new ComponentEvent("change", "绑定值变化时触发的事件", "Function(value: string | number | boolean) => void"));
         addComponent("el-radio", "单选框", "<el-radio v-model=\"radio\" label=\"1\">备选项</el-radio>", radioButtonAttributes, radioButtonEvents);
 
         List<ComponentAttribute> checkAttributes = new ArrayList<>();
-        checkAttributes.add(new ComponentAttribute("label", null, null, null));
-        checkAttributes.add(new ComponentAttribute("v-model", null, null, null));
-        checkAttributes.add(new ComponentAttribute("disabled", null, null, null));
-        checkAttributes.add(new ComponentAttribute("size", null, null, null));
-        checkAttributes.add(new ComponentAttribute("border", null, null, null));
-        checkAttributes.add(new ComponentAttribute("checked", null, null, null));
-        checkAttributes.add(new ComponentAttribute("indeterminate", null, null, null));
-        checkAttributes.add(new ComponentAttribute("true-label", null, null, null));
-        checkAttributes.add(new ComponentAttribute("false-label", null, null, null));
+        checkAttributes.add(new ComponentAttribute("label", "选中状态的值，只有在绑定对象类型为 array 时有效。 如果没有 value， label则作为value使用", "string/number/boolean/object", "-"));
+        checkAttributes.add(new ComponentAttribute("v-model", "选中项绑定值", "string/number/boolean", "-"));
+        checkAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
+        checkAttributes.add(new ComponentAttribute("size", "Checkbox 的尺寸", "enum,'large' | 'default' | 'small'", "default"));
+        checkAttributes.add(new ComponentAttribute("border", "是否显示边框", "boolean", "false"));
+        checkAttributes.add(new ComponentAttribute("checked", "当前是否勾选", "boolean", "false"));
+        checkAttributes.add(new ComponentAttribute("indeterminate", "设置不确定状态，仅负责样式控制", "boolean", "false"));
+        checkAttributes.add(new ComponentAttribute("true-label", "选中时的值", "string/number", "-"));
+        checkAttributes.add(new ComponentAttribute("false-label", "没有选中时的值", "string/number", "-"));
 
         List<ComponentEvent> checkEvents = new ArrayList<>();
-        checkEvents.add(new ComponentEvent("change", null, null));
+        checkEvents.add(new ComponentEvent("change", "当绑定值变化时触发的事件", "Function(value: string | number | boolean) => void"));
 
         addComponent("el-checkbox", "复选框", "<el-checkbox v-model=\"checked\">备选项</el-checkbox>", checkAttributes, checkEvents);
 
 
         // table
         List<ComponentAttribute> tableAttributes = new ArrayList<>();
-        tableAttributes.add(new ComponentAttribute("data", null, null, null));
-        tableAttributes.add(new ComponentAttribute("stripe", null, null, null));
-        tableAttributes.add(new ComponentAttribute("border", null, null, null));
+        tableAttributes.add(new ComponentAttribute("data", "表数据", "array any[]", "[]"));
+        tableAttributes.add(new ComponentAttribute("stripe", "是否为斑马纹 table", "boolean", "false"));
+        tableAttributes.add(new ComponentAttribute("border", "是否带有纵向边框", "boolean", "false"));
         tableAttributes.add(new ComponentAttribute("height", null, null, null));
         tableAttributes.add(new ComponentAttribute("max-height", null, null, null));
         tableAttributes.add(new ComponentAttribute("fit", null, null, null));
