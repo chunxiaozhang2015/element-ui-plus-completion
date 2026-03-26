@@ -81,19 +81,17 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
 
 
         if (component.attrs != null && !component.attrs.isEmpty()) {
-            sb.append(p("Properties:").toString());
             sb.append(hr().toString());
-            TableTag table1 = table(tbody(th("名称").withStyle("border-width: 1px;border-style: solid;"),
-                    th("描述").withStyle("border-width: 1px;border-style: solid;"),
-                    th("默认值").withStyle("border-width: 1px;border-style: solid;")))
-                    .withStyle("font-size:12px;color:#333333;width:100%;border-style:solid;border-spacing: 0px;border-width: 1px;border-color: #729ea5;border-collapse: collapse;cellspacing:0px;");
-            table1.with(each(component.attrs, attr -> tr(td(attr.name).withStyle("border-width: 1px;border-style: solid;"),
-                    td(attr.description).withStyle("border-width: 1px;border-style: solid;"),
-                    td(attr.defaultValue).withStyle("border-width: 1px;border-style: solid;"))));
+            sb.append(p("Properties:").toString());
+            TableTag table1 = table(tbody(th("名称").withStyle("background-color:#FFF;"),
+                    th("描述").withStyle("background-color:#FFF"),
+                    th("默认值").withStyle("background-color:#FFF;")))
+                    .withStyle("font-size:12px;color:#333333;border-width:0px;width:100%;background-color:#acc8cc;border-spacing: 1px");
+            table1.with(each(component.attrs, attr -> tr(td(attr.name).withStyle("background-color:#FFF;word-break: keep-all;white-space:nowrap;"),
+                    td(attr.description).withStyle("background-color:#FFF;"),
+                    td(attr.defaultValue).withStyle("background-color:#FFF;word-break: keep-all;white-space:nowrap;"))));
 
             sb.append(table1.toString());
-            System.out.println(table1.toString());
-
 
 //            sb.append(table(tbody(each(component.attrs, attr -> tr(td(attr.name).withStyle("border: 1px solid black;border-collapse: collapse;"),
 //                            td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;"))))
@@ -101,13 +99,54 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
 //                    td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;"))))).withStyle("border: 1px solid black;border-collapse: collapse;").toString());
         }
 
-//        if (component.events != null && !component.events.isEmpty()) {
-//            sb.append("<b>Events:</b>\n");
-//            for (String event : component.events) {
-//                sb.append("  @").append(event).append(" - Function\n");
-//            }
-//            sb.append("\n");
-//        }
+        // 事件
+        if (component.events != null && !component.events.isEmpty()) {
+            sb.append(hr().toString());
+            sb.append("<b>Events:</b>\n");
+            TableTag tableEvents = table(tbody(th("名称").withStyle("background-color:#FFF;"),
+                    th("描述").withStyle("background-color:#FFF;"),
+                    th("类型").withStyle("background-color:#FFF;")))
+                    .withStyle("font-size:12px;color:#333333;border-width:0px;width:100%;background-color:#acc8cc;border-spacing: 1px");
+            tableEvents.with(each(component.events, event -> tr(td(event.name).withStyle("background-color:#FFF;word-break: keep-all;white-space:nowrap;"),
+                    td(event.description).withStyle("background-color:#FFF;"),
+                    td(event.type).withStyle("background-color:#FFF;word-break: keep-all;white-space:nowrap;"))));
+            sb.append(tableEvents.toString());
+        }
+
+        // 插槽
+        if (component.slots != null && !component.slots.isEmpty()) {
+            sb.append(hr().toString());
+            sb.append("<b>Slots:</b>\n");
+            TableTag tableSlots = table(tbody(th("名称").withStyle("background-color:#FFF;"),
+                    th("描述").withStyle("background-color:#FFF;")))
+                    .withStyle("font-size:12px;color:#333333;border-width:0px;width:100%;background-color:#acc8cc;border-spacing: 1px");
+            tableSlots.with(each(component.slots, slot -> tr(td(slot.name).withStyle("background-color:#FFF;word-break: keep-all;white-space:nowrap;"),
+                    td(slot.description).withStyle("background-color:#FFF;"))));
+            sb.append(tableSlots.toString());
+        }
+        // 指令
+        if (component.directives != null && !component.directives.isEmpty()) {
+            sb.append(hr().toString());
+            sb.append("<b>Directives:</b>\n");
+            TableTag tableDirectives = table(tbody(th("名称").withStyle("background-color:#FFF;"),
+                    th("描述").withStyle("background-color:#FFF;")))
+                    .withStyle("font-size:12px;color:#333333;border-width:0px;width:100%;background-color:#acc8cc;border-spacing: 1px");
+            tableDirectives.with(each(component.directives, directive -> tr(td(directive.name).withStyle("background-color:#FFF;word-break: keep-all;white-space:nowrap;"),
+                    td(directive.description).withStyle("background-color:#FFF;"))));
+            sb.append(tableDirectives.toString());
+        }
+
+        // 暴露方法或者属性
+        if (component.exposes != null && !component.exposes.isEmpty()) {
+            sb.append(hr().toString());
+            sb.append("<b>Exposes:</b>\n");
+            TableTag tableExposes = table(tbody(th("名称").withStyle("background-color:#FFF;"),
+                    th("描述").withStyle("background-color:#FFF;"), th("类型").withStyle("background-color:#FFF;")))
+                    .withStyle("font-size:12px;color:#333333;border-width:0px;width:100%;background-color:#acc8cc;border-spacing: 1px");
+            tableExposes.with(each(component.exposes, expose -> tr(td(expose.name).withStyle("background-color:#FFF;word-break: keep-all;white-space:nowrap;"),
+                    td(expose.description).withStyle("background-color:#FFF;"), td(expose.type).withStyle("background-color:#FFF;word-break: keep-all;white-space:nowrap;"))));
+            sb.append(tableExposes.toString());
+        }
 
         return sb.toString();
     }
