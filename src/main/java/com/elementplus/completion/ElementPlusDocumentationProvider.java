@@ -84,7 +84,7 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
             sb.append(p("Properties:").toString());
             TableTag table1 = table(tbody(th("名称").withStyle(TD_STYLE + TD_WORD_WRAP),
                     th("描述").withStyle(TD_STYLE),
-                    th("类型"),
+                    th("类型").withStyle(TD_STYLE),
                     th("默认值").withStyle(TD_STYLE + TD_WORD_WRAP)))
                     .withStyle(TABLE_STYLE).attr("border", "0");
             table1.with(each(component.attrs, attr -> tr(td(attr.name).withStyle(null != attr.name && attr.name.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),

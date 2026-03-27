@@ -755,12 +755,12 @@ public class ElementPlusComponents {
 
 // el-time-picker 时间选择器
         List<ComponentAttribute> timePickerAttributes = new ArrayList<>();
-        timePickerAttributes.add(new ComponentAttribute("v-model", "绑定值", "Date / string / number", "-"));
+        timePickerAttributes.add(new ComponentAttribute("v-model", "绑定值", "Date/string/number", "-"));
         timePickerAttributes.add(new ComponentAttribute("placeholder", "非范围选择时的占位文本", "string", "-"));
         timePickerAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
         timePickerAttributes.add(new ComponentAttribute("editable", "文本框是否可输入", "boolean", "true"));
         timePickerAttributes.add(new ComponentAttribute("clearable", "是否显示清除按钮", "boolean", "true"));
-        timePickerAttributes.add(new ComponentAttribute("size", "输入框尺寸", "enum,'large' | 'default' | 'small'", "-"));
+        timePickerAttributes.add(new ComponentAttribute("size", "输入框尺寸", "enum,'large'|'default' | 'small'", "-"));
         timePickerAttributes.add(new ComponentAttribute("format", "显示在输入框中的格式", "string", "HH:mm:ss"));
         timePickerAttributes.add(new ComponentAttribute("value-format", "绑定值的格式，不指定则绑定值为 Date 对象", "string", "-"));
         timePickerAttributes.add(new ComponentAttribute("default-value", "选择器打开时默认显示的时间", "Date / string / number", "-"));
@@ -768,20 +768,27 @@ public class ElementPlusComponents {
         timePickerAttributes.add(new ComponentAttribute("clear-icon", "自定义清除图标", "string/component", "CircleClose"));
         timePickerAttributes.add(new ComponentAttribute("is-range", "是否为时间范围选择", "boolean", "false"));
         timePickerAttributes.add(new ComponentAttribute("arrow-control", "是否使用箭头进行时间选择", "boolean", "false"));
-        timePickerAttributes.add(new ComponentAttribute("align", "对齐方式", "enum,'left' | 'center' | 'right'", "left"));
+        timePickerAttributes.add(new ComponentAttribute("align", "对齐方式", "enum,'left'|'center' | 'right'", "left"));
         timePickerAttributes.add(new ComponentAttribute("popper-class", "下拉框的类名", "string", "-"));
         timePickerAttributes.add(new ComponentAttribute("range-separator", "范围选择分隔符", "string", "-"));
         timePickerAttributes.add(new ComponentAttribute("default-start-time", "范围选择时开始日期的默认时刻", "string", "-"));
         timePickerAttributes.add(new ComponentAttribute("default-end-time", "范围选择时结束日期的默认时刻", "string", "-"));
 
         List<ComponentEvent> timePickerEvents = new ArrayList<>();
-        timePickerEvents.add(new ComponentEvent("change", "选中值发生变化时触发", "(value)"));
-        timePickerEvents.add(new ComponentEvent("blur", "输入框失去焦点时触发", "(instance)"));
-        timePickerEvents.add(new ComponentEvent("focus", "输入框获得焦点时触发", "(instance)"));
-        timePickerEvents.add(new ComponentEvent("update:modelValue", "modelValue 变化时触发", "(value)"));
+        timePickerEvents.add(new ComponentEvent("change", "选中值发生变化时触发", "Function(val: number | string | Date | [number, number] | [string, string] | [Date, Date]) => void"));
+        timePickerEvents.add(new ComponentEvent("blur", "输入框失去焦点时触发", "Function(e: FocusEvent) => void"));
+        timePickerEvents.add(new ComponentEvent("focus", "输入框获得焦点时触发", "Function(e: FocusEvent) => void"));
+        timePickerEvents.add(new ComponentEvent("clear", "可清空的模式下用户点击清空按钮时触发", "Function() => void"));
+        timePickerEvents.add(new ComponentEvent("visible-change", "当TimePicker的下拉列表出现/消失时触发", "Function(visibility: boolean) => void"));
 
+        List<ComponentExpose> timePickerExposes = new ArrayList<>();
+        timePickerExposes.add(new ComponentExpose("focus", "使组件获取焦点", "Function() => void"));
+        timePickerExposes.add(new ComponentExpose("blur", "使组件失去焦点", "Function() => void"));
+        timePickerExposes.add(new ComponentExpose("handleOpen", "打开时间选择器弹窗", "Function() => void"));
+        timePickerExposes.add(new ComponentExpose("handleClose", "关闭时间选择器弹窗", "Function() => void"));
 
-        addComponent("el-time-picker", "时间选择器", "<el-time-picker v-model=\"value\" placeholder=\"选择时间\"/>", timePickerAttributes, timePickerEvents, new ArrayList<>());
+        addComponent("el-time-picker", "时间选择器", "<el-time-picker v-model=\"value\" placeholder=\"选择时间\"/>",
+                timePickerAttributes, timePickerEvents, new ArrayList<>(), new ArrayList<>(), timePickerExposes);
 
 // el-date-picker 日期选择器
         List<ComponentAttribute> datePickerAttributes = new ArrayList<>();
@@ -809,11 +816,13 @@ public class ElementPlusComponents {
         datePickerAttributes.add(new ComponentAttribute("calendars", "日历年数量，仅在 type=monthrange 时有效", "number", "2"));
 
         List<ComponentEvent> datePickerEvents = new ArrayList<>();
-        datePickerEvents.add(new ComponentEvent("change", "选中值发生变化时触发", "(value)"));
-        datePickerEvents.add(new ComponentEvent("blur", "输入框失去焦点时触发", "(instance)"));
-        datePickerEvents.add(new ComponentEvent("focus", "输入框获得焦点时触发", "(instance)"));
-        datePickerEvents.add(new ComponentEvent("update:modelValue", "modelValue 变化时触发", "(value)"));
-        datePickerEvents.add(new ComponentEvent("panel-change", "日历面板切换时触发", "(date, mode, view)"));
+        datePickerEvents.add(new ComponentEvent("change", "选中值发生变化时触发", "Function(val: typeof v-model) => void"));
+        datePickerEvents.add(new ComponentEvent("blur", "输入框失去焦点时触发", "Function(e: FocusEvent) => void"));
+        datePickerEvents.add(new ComponentEvent("focus", "输入框获得焦点时触发", "Function(e: FocusEvent) => void"));
+        datePickerEvents.add(new ComponentEvent("clear", "当点击清除按钮时触发", "Function() => void"));
+        datePickerEvents.add(new ComponentEvent("calendar-change", "在日历所选日期更改时触发 仅用于 range", "Function(val: [Date, null | Date]) => void"));
+        datePickerEvents.add(new ComponentEvent("panel-change", "当日期面板改变时触发。", "Function(date: Date | [Date, Date], mode: 'month' | 'year', view?: string) => void"));
+        datePickerEvents.add(new ComponentEvent("visible-change", "当 DatePicker 的下拉列表出现/消失时触发。", "Function(visibility: boolean) => void"));
 
         List<ComponentSlot> datePickerSlots = new ArrayList<>();
         datePickerSlots.add(new ComponentSlot("default", "自定义单元格内容"));
@@ -823,7 +832,14 @@ public class ElementPlusComponents {
         datePickerSlots.add(new ComponentSlot("prev-year", "上一年图标"));
         datePickerSlots.add(new ComponentSlot("next-year", "下一年图标"));
 
-        addComponent("el-date-picker", "日期选择器", "<el-date-picker v-model=\"value\" type=\"date\" placeholder=\"选择日期\"/>", datePickerAttributes, datePickerEvents, datePickerSlots);
+        List<ComponentExpose> datePickerExposes = new ArrayList<>();
+        datePickerExposes.add(new ComponentExpose("focus", "使组件获取焦点", "Function() => void"));
+        datePickerExposes.add(new ComponentExpose("blur", "使组件失去焦点", "Function() => void"));
+        datePickerExposes.add(new ComponentExpose("handleOpen", "打开时间选择器弹窗", "Function() => void"));
+        datePickerExposes.add(new ComponentExpose("handleClose", "关闭时间选择器弹窗", "Function() => void"));
+
+        addComponent("el-date-picker", "日期选择器", "<el-date-picker v-model=\"value\" type=\"date\" placeholder=\"选择日期\"/>",
+                datePickerAttributes, datePickerEvents, datePickerSlots, new ArrayList<>(), datePickerExposes);
 
 // el-cascader 级联选择器
         List<ComponentAttribute> cascaderAttributes = new ArrayList<>();
@@ -850,11 +866,13 @@ public class ElementPlusComponents {
         cascaderAttributes.add(new ComponentAttribute("max-collapse-ensure", "单列选择时最多展示的菜单节点数", "number", "1"));
 
         List<ComponentEvent> cascaderEvents = new ArrayList<>();
-        cascaderEvents.add(new ComponentEvent("change", "选中值变化时触发", "(value)"));
-        cascaderEvents.add(new ComponentEvent("expand-change", "展开节点变化时触发", "(value)"));
-        cascaderEvents.add(new ComponentEvent("blur", "失去焦点时触发", "(instance)"));
-        cascaderEvents.add(new ComponentEvent("focus", "获得焦点时触发", "(instance)"));
-        cascaderEvents.add(new ComponentEvent("visible-change", "下拉菜单出现/隐藏时触发", "(visible)"));
+        cascaderEvents.add(new ComponentEvent("change", "选中值变化时触发", "Function(value: CascaderValue) => void"));
+        cascaderEvents.add(new ComponentEvent("expand-change", "展开节点变化时触发", "Function(value: CascaderValue) => void"));
+        cascaderEvents.add(new ComponentEvent("blur", "失去焦点时触发", "Function(event: FocusEvent) => void"));
+        cascaderEvents.add(new ComponentEvent("focus", "获得焦点时触发", "Function(event: FocusEvent) => void"));
+        cascaderEvents.add(new ComponentEvent("clear", "可清空的单选模式下用户点击清空按钮时触发", "Function() => void"));
+        cascaderEvents.add(new ComponentEvent("visible-change", "下拉菜单出现/隐藏时触发", "Function(value: boolean) => void"));
+        cascaderEvents.add(new ComponentEvent("remove-tag", "在多选模式下，移除Tag时触发", "Function(value: CascaderNode['valueByOption']) => void"));
 
         List<ComponentSlot> cascaderSlots = new ArrayList<>();
         cascaderSlots.add(new ComponentSlot("default", "自定义备选项的节点内容，分别为当前节点的 Node 对象和数据"));
@@ -865,37 +883,88 @@ public class ElementPlusComponents {
         cascaderSlots.add(new ComponentSlot("header", "下拉列表顶部的内容"));
         cascaderSlots.add(new ComponentSlot("footer", "下拉列表底部的内容"));
 
-        addComponent("el-cascader", "级联选择器", "<el-cascader v-model=\"value\" :options=\"options\"/>", cascaderAttributes, cascaderEvents, cascaderSlots);
+        List<ComponentExpose> cascaderExposes = new ArrayList<>();
+        cascaderExposes.add(new ComponentExpose("getCheckedNodes", "获取一个当前选中节点的数组。(仅仅是传单) 是否只返回叶选中的节点，默认是 false", "Function(leafOnly: boolean) => CascaderNode[] | undefined"));
+        cascaderExposes.add(new ComponentExpose("cascaderPanelRef", "cascader 面板的 ref", "ComputedRef<any>"));
+        cascaderExposes.add(new ComponentExpose("togglePopperVisible", "切换 popper 可见状态", "Function(visible?: boolean) => void"));
+        cascaderExposes.add(new ComponentExpose("contentRef", "cascader 内容的 ref", "ComputedRef<any>"));
+        cascaderExposes.add(new ComponentExpose("presentText", "选中的内容文本", "ComputedRef<string>"));
+        cascaderExposes.add(new ComponentExpose("focus", "使 input 获取焦点", "Function() => void"));
+        cascaderExposes.add(new ComponentExpose("blur", "使 input 失去焦点", "Function() => void"));
+
+
+        addComponent("el-cascader", "级联选择器", "<el-cascader v-model=\"value\" :options=\"options\"/>", cascaderAttributes, cascaderEvents, cascaderSlots, new ArrayList<>(), cascaderExposes);
+
+        // el-cascader-panel
+        List<ComponentAttribute> cascaderPanelAttributes = new ArrayList<>();
+        cascaderPanelAttributes.add(new ComponentAttribute("v-model", "选中项绑定值", "string/number/array", "-"));
+        cascaderPanelAttributes.add(new ComponentAttribute("options", "选项的数据源， value 和 label 可以通过 CascaderProps 自定义.", "CascaderOption[]", "-"));
+        cascaderPanelAttributes.add(new ComponentAttribute("props", "配置选项, 请参阅下面 CascaderProps 表。", "CascaderProps", ""));
+
+        List<ComponentEvent> cascaderPanelEvents = new ArrayList<>();
+        cascaderPanelEvents.add(new ComponentEvent("change", "当选中节点变化时触发", "Function(value: CascaderValue | undefined) => void"));
+        cascaderPanelEvents.add(new ComponentEvent("update:modelValue", "当绑定值变化时触发的事件", "Funuction(value: CascaderValue | undefined) => void"));
+        cascaderPanelEvents.add(new ComponentEvent("close", "面板的关闭事件，提供给 Cascader 以便做更好的判断。", "Function() => void"));
+
+        List<ComponentSlot> cascaderPanelSlots = new ArrayList<>();
+        cascaderPanelSlots.add(new ComponentSlot("default", "下级节点的自定义内容，它们分别是当前节点对象和节点数据。"));
+        cascaderPanelSlots.add(new ComponentSlot("empty", "没有数据时面板的内容。"));
+
+        List<ComponentExpose> cascaderPanelExposes = new ArrayList<>();
+        cascaderPanelExposes.add(new ComponentExpose("getCheckedNodes", "获取一个当前选中节点的数组。(仅仅是传单) 是否只返回叶选中的节点，默认是 false", "Function(leafOnly: boolean) => CascaderNode[] | undefined"));
+        cascaderPanelExposes.add(new ComponentExpose("clearCheckedNodes", "清空选中的节点", "Function() => void"));
+
+        addComponent("el-cascader-panel", "级联选择器面板", "<el-cascader-panel ref=\"test\" :options=\"myOptions\" @change=\"handNodeChange('test')\" v-model=\"myOptionsSelectedAreas\"\n" +
+                ":props=\"{ multiple: true }\">", cascaderPanelAttributes, cascaderEvents, cascaderPanelSlots, new ArrayList<>(), cascaderPanelExposes);
 
 // el-upload 上传
         List<ComponentAttribute> uploadAttributes = new ArrayList<>();
         uploadAttributes.add(new ComponentAttribute("action", "请求 URL", "string", "-"));
-        uploadAttributes.add(new ComponentAttribute("headers", "设置请求的 header", "object", "-"));
+        uploadAttributes.add(new ComponentAttribute("headers", "设置请求的 header", "Headers | Record<string, any>", "-"));
         uploadAttributes.add(new ComponentAttribute("method", "上传的请求方法", "string", "post"));
         uploadAttributes.add(new ComponentAttribute("multiple", "是否支持多选文件", "boolean", "false"));
-        uploadAttributes.add(new ComponentAttribute("data", "上传时附带的额外参数", "object", "-"));
+        uploadAttributes.add(new ComponentAttribute("data", "上传时附带的额外参数",
+                "Record<string, any> | object Awaitable<Record<string, any>>/Function(rawFile: UploadRawFile) => Awaitable<Record<string, any>>", "-"));
         uploadAttributes.add(new ComponentAttribute("name", "上传的文件字段名", "string", "file"));
         uploadAttributes.add(new ComponentAttribute("with-credentials", "是否支持发送 cookie 凭证信息", "boolean", "false"));
         uploadAttributes.add(new ComponentAttribute("show-file-list", "是否显示已上传文件列表", "boolean", "true"));
         uploadAttributes.add(new ComponentAttribute("drag", "是否启用拖拽上传", "boolean", "false"));
         uploadAttributes.add(new ComponentAttribute("accept", "接受上传的文件类型（thumbnail-type 不支持）", "string", "-"));
+        uploadAttributes.add(new ComponentAttribute("crossorigin", "原生属性 crossorigin", "enum '' | 'anonymous' | 'use-credentials'", ""));
+        uploadAttributes.add(new ComponentAttribute("on-preview", "点击文件列表中已上传的文件时的钩子", "Function(uploadFile: UploadFile) => void", ""));
+        uploadAttributes.add(new ComponentAttribute("on-success", "文件上传成功时的钩子",
+                "Function(response: any, uploadFile: UploadFile, uploadFiles: UploadFiles) => void", "-"));
+        uploadAttributes.add(new ComponentAttribute("on-progress", "文件上传时的钩子",
+                "Function(evt: UploadProgressEvent, uploadFile: UploadFile, uploadFiles: UploadFiles) => void", "-"));
+        uploadAttributes.add(new ComponentAttribute("on-change", "文件状态改变时的钩子，添加文件、上传成功和上传失败时都会被调用",
+                "Function(uploadFile: UploadFile, uploadFiles: UploadFiles) => void", "-"));
+        uploadAttributes.add(new ComponentAttribute("on-exceed", "当超出限制时，执行的钩子函数",
+                "Function(files: File[], uploadFiles: UploadUserFile[]) => void", "-"));
+        uploadAttributes.add(new ComponentAttribute("before-upload", "上传文件之前的钩子，参数为上传的文件， 若返回false或者返回 Promise 且被 reject，则停止上传。",
+                "Function(rawFile: UploadRawFile) => Awaitable<void | undefined | null | boolean | File | Blob>", "-"));
+        uploadAttributes.add(new ComponentAttribute("before-remove", "上传的文件和文件列表， 若返回 false 或者返回 Promise 且被 reject，则停止删除。",
+                "Function(uploadFile: UploadFile, uploadFiles: UploadFiles) => Awaitable<boolean>", "-"));
+        uploadAttributes.add(new ComponentAttribute("on-remove", "文件列表移除文件时的钩子",
+                "Function(uploadFile: UploadFile, uploadFiles: UploadFiles) => void", "-"));
         uploadAttributes.add(new ComponentAttribute("auto-upload", "是否在选取文件后立即上传", "boolean", "true"));
         uploadAttributes.add(new ComponentAttribute("limit", "最大允许上传个数", "number", "-"));
-        uploadAttributes.add(new ComponentAttribute("http-request", "覆盖默认的上传行为，可以自定义上传的实现", "function", "-"));
+        uploadAttributes.add(new ComponentAttribute("http-request", "覆盖默认的上传行为，可以自定义上传的实现",
+                "Function(options: UploadRequestOptions) => XMLHttpRequest | Promise<unknown>", "-"));
         uploadAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
         uploadAttributes.add(new ComponentAttribute("list-type", "文件列表的类型", "enum,'text' | 'picture' | 'picture-card'", "text"));
-        uploadAttributes.add(new ComponentAttribute("file-list", "上传的文件列表", "array", "[]"));
-        uploadAttributes.add(new ComponentAttribute("upload-raw", "直接上传原始文件（File 对象）", "boolean", "false"));
+        uploadAttributes.add(new ComponentAttribute("file-list", "上传的文件列表", "UploadUserFile[]", "[]"));
+        uploadAttributes.add(new ComponentAttribute("directory", "是否支持上传文件夹。 启用后，只能选择文件夹；选择文件夹后，文件夹内的文件将被扁平化处理。",
+                "boolean", "false"));
 
         List<ComponentEvent> uploadEvents = new ArrayList<>();
-        uploadEvents.add(new ComponentEvent("change", "文件列表变化时触发", "(file, fileList)"));
-        uploadEvents.add(new ComponentEvent("success", "文件上传成功时触发", "(response, file, fileList)"));
-        uploadEvents.add(new ComponentEvent("error", "文件上传失败时触发", "(error, file, fileList)"));
-        uploadEvents.add(new ComponentEvent("progress", "文件上传时的进度", "(event, file, fileList)"));
-        uploadEvents.add(new ComponentEvent("exceed", "文件超出个数限制时触发", "(files, fileList)"));
-        uploadEvents.add(new ComponentEvent("preview", "点击文件列表中已上传的文件时触发", "(file)"));
-        uploadEvents.add(new ComponentEvent("remove", "删除文件列表中已上传的文件时触发", "(file, fileList)"));
-        uploadEvents.add(new ComponentEvent("update:file-list", "file-list 变化时触发", "(fileList)"));
+//        uploadEvents.add(new ComponentEvent("change", "文件列表变化时触发", "(file, fileList)"));
+//        uploadEvents.add(new ComponentEvent("success", "文件上传成功时触发", "(response, file, fileList)"));
+//        uploadEvents.add(new ComponentEvent("error", "文件上传失败时触发", "(error, file, fileList)"));
+//        uploadEvents.add(new ComponentEvent("progress", "文件上传时的进度", "(event, file, fileList)"));
+//        uploadEvents.add(new ComponentEvent("exceed", "文件超出个数限制时触发", "(files, fileList)"));
+//        uploadEvents.add(new ComponentEvent("preview", "点击文件列表中已上传的文件时触发", "(file)"));
+//        uploadEvents.add(new ComponentEvent("remove", "删除文件列表中已上传的文件时触发", "(file, fileList)"));
+//        uploadEvents.add(new ComponentEvent("update:file-list", "file-list 变化时触发", "(fileList)"));
 
         List<ComponentSlot> uploadSlots = new ArrayList<>();
         uploadSlots.add(new ComponentSlot("default", "自定义默认内容"));
@@ -903,7 +972,18 @@ public class ElementPlusComponents {
         uploadSlots.add(new ComponentSlot("tip", "提示说明文字"));
         uploadSlots.add(new ComponentSlot("file", "缩略图模板的内容"));
 
-        addComponent("el-upload", "上传", "<el-upload action=\"/upload\" :auto-upload=\"false\">\n  <el-button>点击上传</el-button>\n</el-upload>", uploadAttributes, uploadEvents, uploadSlots);
+        List<ComponentExpose> uploadExposes = new ArrayList<>();
+        uploadExposes.add(new ComponentExpose("abort", "取消上传请求。 当指定了文件时，中止相应的待上传文件；当未指定文件时，中止所有待上传文件。",
+                "Function(file?: UploadFile) => void"));
+        uploadExposes.add(new ComponentExpose("submit", "手动上传文件列表", "Function () => void"));
+        uploadExposes.add(new ComponentExpose("clearFiles", "清空已上传的文件列表（该方法不支持在 before-upload 中调用）",
+                "Function(status?: UploadStatus[]) => void"));
+        uploadExposes.add(new ComponentExpose("handleStart", "手动选择文件", "Function(rawFile: UploadRawFile) => void"));
+        uploadExposes.add(new ComponentExpose("handleRemove", "手动移除文件。 file 和rawFile 已被合并。 rawFile 将在 v2.2.0 中移除",
+                "Function(file: UploadFile | UploadRawFile, rawFile?: UploadRawFile) => void"));
+
+        addComponent("el-upload", "上传", "<el-upload action=\"/upload\" :auto-upload=\"false\">\n  <el-button>点击上传</el-button>\n</el-upload>",
+                uploadAttributes, uploadEvents, uploadSlots, new ArrayList<>(), uploadExposes);
 
 // el-container 布局容器
         List<ComponentAttribute> containerAttributes = new ArrayList<>();
@@ -913,7 +993,7 @@ public class ElementPlusComponents {
         containerSlots.add(new ComponentSlot("default", "自定义默认内容"));
 
         addComponent("el-container",
-                "布局容器", "<el-container>\n  <el-header></el-header>\n  <el-container>\n    <el-aside></el-aside>\n <el-main></el-main>\n  </el-container>\n <el-footer></el-footer>\n</el-container>",
+                "布局容器", "<el-container>\n  <el-header></el-header>\n <el-container>\n<el-aside></el-aside>\n <el-main></el-main>\n  </el-container>\n <el-footer></el-footer>\n</el-container>",
                 containerAttributes, new ArrayList<>(), containerSlots);
 
 // el-header 顶部
@@ -1007,43 +1087,86 @@ public class ElementPlusComponents {
         avatarAttributes.add(new ComponentAttribute("error", "头像加载失败时触发 error 事件", "boolean", "false"));
 
         List<ComponentEvent> avatarEvents = new ArrayList<>();
-        avatarEvents.add(new ComponentEvent("error", "图片加载失败时触发", "(event)"));
+        avatarEvents.add(new ComponentEvent("error", "图片加载失败时触发", "Function(e: Event) => void"));
 
         List<ComponentSlot> avatarSlots = new ArrayList<>();
         avatarSlots.add(new ComponentSlot("default", "自定义头像展示内容"));
 
         addComponent("el-avatar", "头像", "<el-avatar :size=\"60\">User</el-avatar>", avatarAttributes, avatarEvents, avatarSlots);
 
+        //el-avatar-group
+
+        List<ComponentAttribute> avatarGroupAttributes = new ArrayList<>();
+        avatarGroupAttributes.add(new ComponentAttribute("size", "控制头像组中的头像大小", "number/enum, 'large' | 'default' | 'small'", "-"));
+        avatarGroupAttributes.add(new ComponentAttribute("shape", "控制头像组中的头像形状", "enum, 'circle' | 'square'", "-"));
+        avatarGroupAttributes.add(new ComponentAttribute("collapse-avatars", "是否折叠头像", "boolean", "false"));
+        avatarGroupAttributes.add(new ComponentAttribute("collapse-avatars-tooltip", "是否在鼠标悬停折叠头像的文字时显示所有折叠头像。 若要使用此功能， collapse-avatars 必须为 true", "boolean", "false"));
+        avatarGroupAttributes.add(new ComponentAttribute("max-collapse-avatars", "需要显示的头像的最大数量 若要使用此功能， collapse-avatars 必须为 true", "number", "1"));
+        avatarGroupAttributes.add(new ComponentAttribute("effect", "tooltip 主题，内置了 dark / light 两种", "enum, 'dark' | 'light' /string", "light"));
+        avatarGroupAttributes.add(new ComponentAttribute("placement", "tooltip 的位置",
+                "enum, 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end' | 'left' | 'left-start' | 'left-end' | 'right' | 'right-start' | 'right-end'", "top"));
+        avatarGroupAttributes.add(new ComponentAttribute("popper-class", "tooltip 的自定义类名", "string", "-"));
+        avatarGroupAttributes.add(new ComponentAttribute("popper-style", "tooltip 的自定义样式", "string/object", "-"));
+        avatarGroupAttributes.add(new ComponentAttribute("collapse-class", "collapse-avatar 的自定义类名", "string", "-"));
+        avatarGroupAttributes.add(new ComponentAttribute("collapse-style", "collapse-avatar 的自定义样式", "string / object", "-"));
+
+        addComponent("el-avatar-group", "头像组", "<el-avatar-group></el-avatar-group>", avatarGroupAttributes);
+
+
 // el-dropdown 下拉菜单
         List<ComponentAttribute> dropdownAttributes = new ArrayList<>();
-        dropdownAttributes.add(new ComponentAttribute("type", "菜单按钮类型，同 Button 组件（仅在 split-button 为 true 时有效）", "string", "-"));
-        dropdownAttributes.add(new ComponentAttribute("trigger", "触发下拉菜单的方式", "enum,'hover' | 'click' | 'contextmenu'", "hover"));
+        dropdownAttributes.add(new ComponentAttribute("type", "菜单按钮类型，同 Button 组件（仅在 split-button 为 true 时有效）",
+                "enum, '' | 'default' | 'primary' | 'success' | 'warning' | 'info' | 'danger'", "-"));
         dropdownAttributes.add(new ComponentAttribute("size", "菜单尺寸，在 split-button 为 true 的情况下也对触发按钮生效", "enum,'large' | 'default' | 'small'", "default"));
+        dropdownAttributes.add(new ComponentAttribute("button-props", "按钮组件的 props，参考 按钮属性", "object", "-"));
         dropdownAttributes.add(new ComponentAttribute("max-height", "菜单面板最大高度", "number/string", "-"));
-        dropdownAttributes.add(new ComponentAttribute("hide-on-click", "是否在点击菜单项后隐藏菜单", "boolean", "true"));
-        dropdownAttributes.add(new ComponentAttribute("trigger-on-click", "是否在点击触发元素后打开菜单", "boolean", "false"));
-        dropdownAttributes.add(new ComponentAttribute("router", "是否使用 vue-router，配置为函数时接收 (item) 作为参数，需返回 boolean", "function(item) / boolean", "false"));
-        dropdownAttributes.add(new ComponentAttribute("replace", "路由跳转时是否替换 history", "boolean", "false"));
         dropdownAttributes.add(new ComponentAttribute("split-button", "下拉触发元素是否为按钮组", "boolean", "false"));
-        dropdownAttributes.add(new ComponentAttribute("hide-timeout", "离开后隐藏菜单的延迟（毫秒）", "number", "150"));
+        dropdownAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
+        dropdownAttributes.add(new ComponentAttribute("placement", "菜单弹出位置", "enum, 'top' | 'top-start' | 'top-end' | 'bottom' | 'bottom-start' | 'bottom-end'", "bottom"));
+        dropdownAttributes.add(new ComponentAttribute("effect", "Tooltip 主题，内置了 dark / light 两种主题", "enum, 'dark' | 'light' / string", "light"));
+        dropdownAttributes.add(new ComponentAttribute("trigger", "触发下拉菜单的方式", "enum,'hover' | 'click' | 'contextmenu'", "hover"));
+        dropdownAttributes.add(new ComponentAttribute("trigger-keys", "指定键盘上哪些按键可以触发操作", "array, string[]", "-"));
+        dropdownAttributes.add(new ComponentAttribute("virtual-triggering", "是否启用虚拟触发器", "boolean", "false"));
+        dropdownAttributes.add(new ComponentAttribute("virtual-ref", "指示下拉框所依附的参考元素", "HTMLElement", "-"));
+        dropdownAttributes.add(new ComponentAttribute("hide-on-click", "是否在点击菜单项后隐藏菜单", "boolean", "true"));
+        dropdownAttributes.add(new ComponentAttribute("show-arrow", "tooltip 的内容是否有箭头", "boolean", "true"));
         dropdownAttributes.add(new ComponentAttribute("show-timeout", "展开下拉菜单的延迟（毫秒），trigger 为 hover 时才有效", "number", "150"));
+        dropdownAttributes.add(new ComponentAttribute("hide-timeout", "离开后隐藏菜单的延迟（毫秒）", "number", "150"));
+        dropdownAttributes.add(new ComponentAttribute("role", "下拉菜单的 ARIA 属性。 根据具体场景，您可能想要将此更改为“navigation",
+                "enum, 'dialog' | 'grid' | 'group' | 'listbox' | 'menu' | 'navigation' | 'tooltip' | 'tree'", "menu"));
+
         dropdownAttributes.add(new ComponentAttribute("tabindex", "Dropdown 组件的 tabindex", "number", "0"));
+        dropdownAttributes.add(new ComponentAttribute("popper-class", "自定义浮层类名", "string / object", "-"));
+        dropdownAttributes.add(new ComponentAttribute("popper-style", "自定义浮层类名", "string / object", "-"));
+        dropdownAttributes.add(new ComponentAttribute("popper-options", "popper.js 参数", "object", "{modifiers: [{name: 'computeStyles',options: {gpuAcceleration: false}}]}"));
+        dropdownAttributes.add(new ComponentAttribute("teleported", "是否将下拉列表插入至 body 元素", "boolean", "true"));
+        dropdownAttributes.add(new ComponentAttribute("append-to", "dropdown 的内容将挂载到哪一个元素上", "CSSSelector / HTMLElement", "-"));
+        dropdownAttributes.add(new ComponentAttribute("persistent", "当下拉菜单处于非活动状态且 persistent 为 false 时，下拉菜单将被销毁", "boolean", "true"));
+
 
         List<ComponentEvent> dropdownEvents = new ArrayList<>();
-        dropdownEvents.add(new ComponentEvent("click", "点击下拉触发元素时触发", "(event)"));
-        dropdownEvents.add(new ComponentEvent("command", "点击菜单项时触发", "(command, instance)"));
-        dropdownEvents.add(new ComponentEvent("visible-change", "下拉菜单出现/隐藏时触发", "(visible)"));
+        dropdownEvents.add(new ComponentEvent("click", "点击下拉触发元素时触发", "Function, (e: MouseEvent) => void"));
+        dropdownEvents.add(new ComponentEvent("command", "点击菜单项时触发", "Function, (...args: any[]) => void"));
+        dropdownEvents.add(new ComponentEvent("visible-change", "下拉菜单出现/隐藏时触发", "Function, (val: boolean) => void"));
 
         List<ComponentSlot> dropdownSlots = new ArrayList<>();
         dropdownSlots.add(new ComponentSlot("default", "下拉菜单的内容。 注意：必须是有效的 html DOM 元素（例如 <span>、<button> 等）或 el-component，以附加监听触发器"));
         dropdownSlots.add(new ComponentSlot("dropdown", "下拉列表，通常是 <el-dropdown-menu> 组件"));
 
+        List<ComponentExpose> dropdownExposes = new ArrayList<>();
+        dropdownExposes.add(new ComponentExpose("handleOpen", "打开下拉菜单", "Function, () => void"));
+        dropdownExposes.add(new ComponentExpose("handleClose", "关闭下拉菜单", "Function, () => void"));
+
         addComponent("el-dropdown",
                 "下拉菜单", "<el-dropdown>\n  <span>菜单</span>\n  <template #dropdown>\n<el-dropdown-menu>\n<el-dropdown-item>操作1</el-dropdown-item>\n</el-dropdown-menu>\n </template>\n</el-dropdown>",
-                dropdownAttributes, dropdownEvents, dropdownSlots);
+                dropdownAttributes, dropdownEvents, dropdownSlots, new ArrayList<>(), dropdownExposes);
 
 // el-dropdown-menu 下拉菜单项容器
-        addComponent("el-dropdown-menu", "下拉菜单项容器", "<el-dropdown-menu>\n  <el-dropdown-item>操作</el-dropdown-item>\n</el-dropdown-menu>", new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+
+        List<ComponentSlot> dropdownMenuSlots = new ArrayList<>();
+        dropdownMenuSlots.add(new ComponentSlot("default", "下拉菜单的内容"));
+
+        addComponent("el-dropdown-menu", "下拉菜单项容器", "<el-dropdown-menu>\n  <el-dropdown-item>操作</el-dropdown-item>\n</el-dropdown-menu>", new ArrayList<>(), new ArrayList<>(), dropdownMenuSlots);
 
 // el-dropdown-item 菜单项
         List<ComponentAttribute> dropdownItemAttributes = new ArrayList<>();
@@ -1053,7 +1176,7 @@ public class ElementPlusComponents {
         dropdownItemAttributes.add(new ComponentAttribute("icon", "菜单项图标", "string/component", "-"));
 
         List<ComponentEvent> dropdownItemEvents = new ArrayList<>();
-        dropdownItemEvents.add(new ComponentEvent("click", "点击菜单项时触发", "(event)"));
+        dropdownItemEvents.add(new ComponentEvent("click", "点击菜单项时触发", "Function, (event) => void"));
 
         List<ComponentSlot> dropdownItemSlots = new ArrayList<>();
         dropdownItemSlots.add(new ComponentSlot("default", "自定义Dropdown-Item内容"));
@@ -1063,12 +1186,17 @@ public class ElementPlusComponents {
 
 // el-card 卡片
         List<ComponentAttribute> cardAttributes = new ArrayList<>();
-        cardAttributes.add(new ComponentAttribute("body-style", "body 的自定义样式", "object", "{}"));
-        cardAttributes.add(new ComponentAttribute("shadow", "卡片阴影类型", "enum,'always' | 'hover' | 'never'", "always"));
+
         cardAttributes.add(new ComponentAttribute("header", "卡片标题，也可通过具名 slot 传入", "string", "-"));
+        cardAttributes.add(new ComponentAttribute("footer", "卡片页脚。 你既可以通过设置 footer 来修改卡片底部内容，也可以通过 slot#footer 传入 DOM 节点", "string", "-"));
+        cardAttributes.add(new ComponentAttribute("body-style", "body 的自定义样式", "object, CSSProperties", "{}"));
+        cardAttributes.add(new ComponentAttribute("header-class", "card header 的自定义类名", "string", "-"));
+        cardAttributes.add(new ComponentAttribute("body-class", "body 的自定义类名", "string", "-"));
+        cardAttributes.add(new ComponentAttribute("footer-class", "footer 的自定义类名", "string", "-"));
+        cardAttributes.add(new ComponentAttribute("shadow", "卡片阴影类型", "enum,'always' | 'hover' | 'never'", "always"));
 
         List<ComponentEvent> cardEvents = new ArrayList<>();
-        cardEvents.add(new ComponentEvent("click", "点击卡片时触发", "(event)"));
+        cardEvents.add(new ComponentEvent("click", "点击卡片时触发", "Funciton, (event)"));
 
         List<ComponentSlot> cardSlots = new ArrayList<>();
         cardSlots.add(new ComponentSlot("default", "自定义默认内容"));
@@ -1078,24 +1206,35 @@ public class ElementPlusComponents {
         addComponent("el-card", "卡片", "<el-card>\n  <div>卡片内容</div>\n</el-card>", cardAttributes, cardEvents, cardSlots);
 
 // el-timeline 时间线
-        addComponent("el-timeline", "时间线", "<el-timeline>\n  <el-timeline-item timestamp=\"2024-01-01\">内容</el-timeline-item>\n</el-timeline>", new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+
+        List<ComponentAttribute> timelineAttributes = new ArrayList<>();
+        timelineAttributes.add(new ComponentAttribute("reverse", "是否逆序排序", "boolean", "false"));
+        timelineAttributes.add(new ComponentAttribute("mode", "时间线与内容的相对位置", "enum, 'start' | 'alternate' | 'alternate-reverse' | 'end'", "start"));
+
+        List<ComponentSlot> timelineSlots = new ArrayList<>();
+        timelineSlots.add(new ComponentSlot("default", "timeline 组件的自定义默认内容"));
+
+        addComponent("el-timeline", "时间线", "<el-timeline>\n  <el-timeline-item timestamp=\"2024-01-01\">内容</el-timeline-item>\n</el-timeline>", timelineAttributes, new ArrayList<>(), timelineSlots);
 
 // el-timeline-item 时间线项
         List<ComponentAttribute> timelineItemAttributes = new ArrayList<>();
         timelineItemAttributes.add(new ComponentAttribute("timestamp", "时间戳", "string/number/Date", "-"));
+        timelineItemAttributes.add(new ComponentAttribute("hide-timestamp", "是否隐藏时间戳", "boolean", "false"));
+        timelineItemAttributes.add(new ComponentAttribute("center", "是否垂直居中", "boolean", "false"));
         timelineItemAttributes.add(new ComponentAttribute("placement", "时间戳位置", "enum,'top' | 'bottom'", "bottom"));
         timelineItemAttributes.add(new ComponentAttribute("type", "节点类型", "enum,'primary' | 'success' | 'warning' | 'danger' | 'info'", "-"));
         timelineItemAttributes.add(new ComponentAttribute("color", "节点颜色", "string", "-"));
         timelineItemAttributes.add(new ComponentAttribute("hollow", "是否为空心圆点", "boolean", "false"));
         timelineItemAttributes.add(new ComponentAttribute("size", "节点尺寸", "enum,'normal' | 'large'", "normal"));
         timelineItemAttributes.add(new ComponentAttribute("icon", "节点图标", "string/component", "-"));
-        timelineItemAttributes.add(new ComponentAttribute("fix-utc-offset", "是否使用本地时间忽略 UTC 偏移", "boolean", "true"));
+        timelineItemAttributes.add(new ComponentAttribute("hollow", "是否空心点", "boolean", "false"));
 
         List<ComponentEvent> timelineItemEvents = new ArrayList<>();
-        timelineItemEvents.add(new ComponentEvent("click", "点击时间线节点时触发", "(event)"));
+        timelineItemEvents.add(new ComponentEvent("click", "点击时间线节点时触发", "Function, (event) => void"));
 
         List<ComponentSlot> timelineItemSlots = new ArrayList<>();
         timelineItemSlots.add(new ComponentSlot("default", "timeline 组件的自定义默认内容"));
+        timelineItemSlots.add(new ComponentSlot("dot", "为时间线项目自定义已定义的节点"));
 
         addComponent("el-timeline-item", "时间线项", "<el-timeline-item timestamp=\"时间\" placement=\"top\">内容</el-timeline-item>", timelineItemAttributes, timelineItemEvents, timelineItemSlots);
 
@@ -1106,7 +1245,7 @@ public class ElementPlusComponents {
         emptyAttributes.add(new ComponentAttribute("image-size", "图片大小（宽度）", "number", "-"));
 
         List<ComponentEvent> emptyEvents = new ArrayList<>();
-        emptyEvents.add(new ComponentEvent("click", "点击 Empty 组件时触发", "(event)"));
+        emptyEvents.add(new ComponentEvent("click", "点击 Empty 组件时触发", "Function, (event) => void"));
 
         List<ComponentSlot> emptySlots = new ArrayList<>();
         emptySlots.add(new ComponentSlot("default", "作为底部内容的内容"));
@@ -1120,10 +1259,9 @@ public class ElementPlusComponents {
         dividerAttributes.add(new ComponentAttribute("direction", "分割线方向", "enum,'horizontal' | 'vertical'", "horizontal"));
         dividerAttributes.add(new ComponentAttribute("content-position", "分割线内容位置", "enum,'left' | 'center' | 'right'", "center"));
         dividerAttributes.add(new ComponentAttribute("border-style", "分割线样式", "string", "solid"));
-        dividerAttributes.add(new ComponentAttribute("class-style", "分割线自定义类名", "string", "-"));
 
         List<ComponentEvent> dividerEvents = new ArrayList<>();
-        dividerEvents.add(new ComponentEvent("click", "点击分割线时触发", "(event)"));
+        dividerEvents.add(new ComponentEvent("click", "点击分割线时触发", "Function, (event) => void"));
 
         List<ComponentSlot> dividerSlots = new ArrayList<>();
         dividerSlots.add(new ComponentSlot("default", "设置分割线文案的位置"));
@@ -1133,12 +1271,10 @@ public class ElementPlusComponents {
 // el-skeleton 骨架屏
         List<ComponentAttribute> skeletonAttributes = new ArrayList<>();
         skeletonAttributes.add(new ComponentAttribute("animated", "是否使用动画", "boolean", "false"));
-        skeletonAttributes.add(new ComponentAttribute("rows", "骨架屏段落行数", "number", "3"));
-        skeletonAttributes.add(new ComponentAttribute("rows-width", "骨架屏段落宽度，可以是数值或数组", "number / array", "-"));
-        skeletonAttributes.add(new ComponentAttribute("rows-height", "骨架屏段落高度", "number / array", "-"));
-        skeletonAttributes.add(new ComponentAttribute("throttle", "渲染节流（毫秒）", "number", "0"));
+        selectAttributes.add(new ComponentAttribute("count", "渲染多少个 template, 建议使用尽可能小的数字", "number", "1"));
         skeletonAttributes.add(new ComponentAttribute("loading", "是否显示骨架屏", "boolean", "true"));
-        skeletonAttributes.add(new ComponentAttribute("template", "自定义骨架屏内容模板", "string", "-"));
+        skeletonAttributes.add(new ComponentAttribute("rows", "骨架屏段落行数", "number", "3"));
+        skeletonAttributes.add(new ComponentAttribute("throttle", "渲染节流（毫秒）", "number", "0"));
 
         List<ComponentSlot> skeletonSlots = new ArrayList<>();
         skeletonSlots.add(new ComponentSlot("default", "真正渲染的DOM"));
@@ -1159,7 +1295,7 @@ public class ElementPlusComponents {
         resultAttributes.add(new ComponentAttribute("sub-title", "副标题", "string", "-"));
 
         List<ComponentEvent> resultEvents = new ArrayList<>();
-        resultEvents.add(new ComponentEvent("click", "点击 Result 组件时触发", "(event)"));
+        resultEvents.add(new ComponentEvent("click", "点击 Result 组件时触发", "Function, (event) => void"));
 
         List<ComponentSlot> resultSlots = new ArrayList<>();
         resultSlots.add(new ComponentSlot("icon", "icon 内容"));
@@ -1173,13 +1309,17 @@ public class ElementPlusComponents {
 
 // el-statistic 统计
         List<ComponentAttribute> statisticAttributes = new ArrayList<>();
-        statisticAttributes.add(new ComponentAttribute("title", "数字标题", "string", "-"));
         statisticAttributes.add(new ComponentAttribute("value", "数字内容", "number", "-"));
+        statisticAttributes.add(new ComponentAttribute("decimal-separator", "小数点分隔符", "string", "."));
+        statisticAttributes.add(new ComponentAttribute("formatter", "自定义数字格式化", "Function, (value: number) => string | number", "-"));
+        statisticAttributes.add(new ComponentAttribute("group-separator", "千分位分隔符", "string", ","));
         statisticAttributes.add(new ComponentAttribute("precision", "数字精度", "number", "0"));
         statisticAttributes.add(new ComponentAttribute("prefix", "数字前缀", "string", "-"));
         statisticAttributes.add(new ComponentAttribute("suffix", "数字后缀", "string", "-"));
-        statisticAttributes.add(new ComponentAttribute("decimal-separator", "小数点分隔符", "string", "."));
-        statisticAttributes.add(new ComponentAttribute("group-separator", "千分位分隔符", "string", ","));
+        statisticAttributes.add(new ComponentAttribute("title", "数字标题", "string", "-"));
+        statisticAttributes.add(new ComponentAttribute("value-style", "数字样式", "string / object, CSSProperties | CSSProperties[] | string[]", "-"));
+
+        // 待验证属性
         statisticAttributes.add(new ComponentAttribute("loading", "数字是否加载中", "boolean", "false"));
         statisticAttributes.add(new ComponentAttribute("count-up", "是否启动数字滚动动画", "boolean", "false"));
         statisticAttributes.add(new ComponentAttribute("count-up-duration", "数字滚动动画时长（秒）", "number", "2"));
@@ -1189,14 +1329,17 @@ public class ElementPlusComponents {
         statisticAttributes.add(new ComponentAttribute("count-up-options", "数字滚动动画配置项（参考 CountUp.js）", "object", "-"));
 
         List<ComponentEvent> statisticEvents = new ArrayList<>();
-        statisticEvents.add(new ComponentEvent("click", "点击 Statistic 时触发", "(event)"));
+        statisticEvents.add(new ComponentEvent("click", "点击 Statistic 时触发", "Funciton, (event) => void"));
 
         List<ComponentSlot> statisticSlots = new ArrayList<>();
         statisticSlots.add(new ComponentSlot("prefix", "数字区之前"));
         statisticSlots.add(new ComponentSlot("suffix", "数字区之后"));
         statisticSlots.add(new ComponentSlot("title", "数字标题"));
 
-        addComponent("el-statistic", "统计", "<el-statistic title=\"总销售额\" :value=\"1000\"/>", statisticAttributes, statisticEvents, statisticSlots);
+        List<ComponentExpose> statisticExposes = new ArrayList<>();
+        statisticExposes.add(new ComponentExpose("displayValue", "当前显示值", "object, Ref<string | number>"));
+
+        addComponent("el-statistic", "统计", "<el-statistic title=\"总销售额\" :value=\"1000\"/>", statisticAttributes, statisticEvents, statisticSlots, new ArrayList<>(), statisticExposes);
 
 // el-descriptions 描述列表
         List<ComponentAttribute> descriptionsAttributes = new ArrayList<>();
@@ -1206,15 +1349,17 @@ public class ElementPlusComponents {
         descriptionsAttributes.add(new ComponentAttribute("size", "列表的尺寸", "enum,'large' | 'default' | 'small'", "-"));
         descriptionsAttributes.add(new ComponentAttribute("title", "标题文本", "string", "-"));
         descriptionsAttributes.add(new ComponentAttribute("extra", "操作区域的文本", "string", "-"));
-        descriptionsAttributes.add(new ComponentAttribute("column-spacing", "列之间的间距", "number", "-"));
         descriptionsAttributes.add(new ComponentAttribute("label-width", "标签的宽度", "string/number", "-"));
+        // 待验证属性
+        descriptionsAttributes.add(new ComponentAttribute("column-spacing", "列之间的间距", "number", "-"));
         descriptionsAttributes.add(new ComponentAttribute("label-class-name", "标签的类名", "string", "-"));
         descriptionsAttributes.add(new ComponentAttribute("content-class-name", "内容的类名", "string", "-"));
         descriptionsAttributes.add(new ComponentAttribute("colon", "是否显示冒号", "boolean", "true"));
         descriptionsAttributes.add(new ComponentAttribute("loading", "是否显示加载中", "boolean", "false"));
 
+
         List<ComponentEvent> descriptionsEvents = new ArrayList<>();
-        descriptionsEvents.add(new ComponentEvent("click", "点击 Descriptions 时触发", "(event)"));
+        descriptionsEvents.add(new ComponentEvent("click", "点击 Descriptions 时触发", "Function, (event) => void"));
 
         List<ComponentSlot> descriptionsSlots = new ArrayList<>();
         descriptionsSlots.add(new ComponentSlot("default", "自定义默认内容"));
@@ -1226,13 +1371,18 @@ public class ElementPlusComponents {
 
 // el-descriptions-item 描述项
         List<ComponentAttribute> descriptionsItemAttributes = new ArrayList<>();
+
         descriptionsItemAttributes.add(new ComponentAttribute("label", "标签文本", "string", "-"));
         descriptionsItemAttributes.add(new ComponentAttribute("span", "列的数量", "number", "1"));
+        descriptionsItemAttributes.add(new ComponentAttribute("rowspan", "单元格应该跨越的行数", "number", "1"));
         descriptionsItemAttributes.add(new ComponentAttribute("width", "列的宽度", "string/number", "-"));
         descriptionsItemAttributes.add(new ComponentAttribute("min-width", "列的最小宽度", "string/number", "-"));
+        descriptionsItemAttributes.add(new ComponentAttribute("label-width", "列标签宽，如果未设置，它将与列宽度相同。 比 Descriptions 的 label-width 优先级高", "string/number", "-"));
         descriptionsItemAttributes.add(new ComponentAttribute("align", "列内容的对齐方式", "enum,'left' | 'center' | 'right'", "-"));
         descriptionsItemAttributes.add(new ComponentAttribute("label-align", "标签内容的对齐方式", "enum,'left' | 'center' | 'right'", "-"));
         descriptionsItemAttributes.add(new ComponentAttribute("class-name", "列的自定义类名", "string", "-"));
+        descriptionsItemAttributes.add(new ComponentAttribute("label-class-name", "column label custom class name", "string", "-"));
+        // 待验证属性
         descriptionsItemAttributes.add(new ComponentAttribute("content-class-name", "内容区的自定义类名", "string", "-"));
 
         List<ComponentSlot> descriptionsItemSlots = new ArrayList<>();
@@ -1245,6 +1395,9 @@ public class ElementPlusComponents {
         List<ComponentAttribute> calendarAttributes = new ArrayList<>();
         calendarAttributes.add(new ComponentAttribute("v-model", "绑定的日期值", "Date", "-"));
         calendarAttributes.add(new ComponentAttribute("range", "时间范围，包括开始和结束日期", "array<Date>", "-"));
+        calendarAttributes.add(new ComponentAttribute("controller-type", "日历头部的控制器类型", "enum, 'button' | 'select'", "button"));
+        calendarAttributes.add(new ComponentAttribute("formatter", "当 controller-type 为“select”时的格式标签", "Function, (value: number, type: 'year' | 'month') => string | number", "-"));
+        // 待验证属性
         calendarAttributes.add(new ComponentAttribute("first-day-of-week", "每周的第一天是周几（1-7）", "number", "1"));
         calendarAttributes.add(new ComponentAttribute("disabled-date", "禁用日期函数", "function(Date)", "-"));
 
@@ -1255,6 +1408,11 @@ public class ElementPlusComponents {
         calendarSlots.add(new ComponentSlot("date-cell", "type 表示该日期的所属月份，可选值有 prev-month、current-month 和 next-month；isSelected 标明该日期是否被选中；day 是格式化的日期，格式为 yyyy-MM-dd；date 是单元格的日期"));
         calendarSlots.add(new ComponentSlot("header", "卡片标题内容"));
 
+        List<ComponentExpose> calendarExposes = new ArrayList<>();
+        calendarExposes.add(new ComponentExpose("selectedDay", "当前已选日期", "object, ComputedRef<Dayjs | undefined>"));
+        calendarExposes.add(new ComponentExpose("pickDay", "选择一个具体日期", "Function, (day: dayjs.Dayjs) => void"));
+        calendarExposes.add(new ComponentExpose("selectDate", "选择日期", "Function, (type: CalendarDateType) => void"));
+        calendarExposes.add(new ComponentExpose("calculateValidatedDateRange", "根据开始与结束日期计算验证日期范围", "Function, (startDayjs: dayjs.Dayjs, endDayjs: dayjs.Dayjs) => [dayjs.Dayjs, dayjs.Dayjs][]"));
         addComponent("el-calendar", "日历", "<el-calendar v-model=\"value\"/>", calendarAttributes, calendarEvents, calendarSlots);
 
 // el-backtop 回到顶部
@@ -1267,7 +1425,7 @@ public class ElementPlusComponents {
         backtopAttributes.add(new ComponentAttribute("smooth", "是否使用平滑滚动", "boolean", "false"));
 
         List<ComponentEvent> backtopEvents = new ArrayList<>();
-        backtopEvents.add(new ComponentEvent("click", "点击按钮时触发", "(event)"));
+        backtopEvents.add(new ComponentEvent("click", "点击按钮时触发", "Function, (evt: MouseEvent) => void"));
 
         List<ComponentSlot> backtopSlots = new ArrayList<>();
         backtopSlots.add(new ComponentSlot("default", "自定义默认内容"));
