@@ -1,5 +1,7 @@
 package com.elementplus.completion;
 
+import com.sun.xml.bind.v2.TODO;
+
 import java.util.*;
 
 public class ElementPlusComponents {
@@ -61,8 +63,8 @@ public class ElementPlusComponents {
         btnAttributes.add(new ComponentAttribute("loading-icon", "自定义加载中状态图标组件", "string/component", "Loading"));
         btnAttributes.add(new ComponentAttribute("disabled", "按钮是否为禁用状态", "boolean", "false"));
         btnAttributes.add(new ComponentAttribute("icon", "图标组件", "string/component", "-"));
-        btnAttributes.add(new ComponentAttribute("autofocus", "原生 autofocus 属性", "boolean", "false"));
-        btnAttributes.add(new ComponentAttribute("native-type", "原生 type 属性", "enum", "button"));
+        btnAttributes.add(new ComponentAttribute("autofocus", "原生autofocus属性", "boolean", "false"));
+        btnAttributes.add(new ComponentAttribute("native-type", "原生type属性", "enum", "button"));
         btnAttributes.add(new ComponentAttribute("auto-insert-space", "两个中文字符之间自动插入空格", "boolean", "false"));
         btnAttributes.add(new ComponentAttribute("color", "自定义按钮颜色", "string", "-"));
         btnAttributes.add(new ComponentAttribute("dark", "dark 模式", "boolean", "false"));
@@ -81,8 +83,8 @@ public class ElementPlusComponents {
 
         List<ComponentExpose> btnExposes = new ArrayList<>();
         btnExposes.add(new ComponentExpose("ref", "按钮html元素", "Ref<HTMLButtonElement>"));
-        btnExposes.add(new ComponentExpose("size", "按钮尺寸", "ComputedRef<''|'small'|'default'|'large'>"));
-        btnExposes.add(new ComponentExpose("type", "按钮类型", "ComputedRef<''|'default'|'primary'|'success'...>"));
+        btnExposes.add(new ComponentExpose("size", "按钮尺寸", "ComputedRef<''|'small'|...>"));
+        btnExposes.add(new ComponentExpose("type", "按钮类型", "ComputedRef<''|'default'|...>"));
         btnExposes.add(new ComponentExpose("disabled", "按钮已禁用", "ComputedRef<boolean>"));
         btnExposes.add(new ComponentExpose("shouldAddSpace", "是否在两个字符之间插入空格", "ComputedRef<boolean>"));
 
@@ -115,8 +117,8 @@ public class ElementPlusComponents {
         inputAttributes.add(new ComponentAttribute("class", "css类", "string", "-"));
 
         List<ComponentEvent> inputEvents = new ArrayList<>();
-        inputEvents.add(new ComponentEvent("focus", "当选择器的输入框获得焦点时触发", "Function(event: FocusEvent) => void"));
-        inputEvents.add(new ComponentEvent("blur", "当选择器的输入框失去焦点时触发", "Function(event: FocusEvent) => void"));
+        inputEvents.add(new ComponentEvent("focus", "当选择器的输入框获得焦点时触发", "Function(event:FocusEvent) => void"));
+        inputEvents.add(new ComponentEvent("blur", "当选择器的输入框失去焦点时触发", "Function(event:FocusEvent) => void"));
         inputEvents.add(new ComponentEvent("change", "仅当 modelValue 改变时，当输入框失去焦点或用户按Enter时触发", "Function(value:string|number,evt?:Event)=>void"));
         inputEvents.add(new ComponentEvent("input", "在 Input 值改变时触发", "Function(value: string | number) => void"));
         inputEvents.add(new ComponentEvent("clear", "在点击由 clearable 属性生成的清空按钮时触发", "Function(evt?: MouseEvent) => void"));
@@ -166,7 +168,6 @@ public class ElementPlusComponents {
 //        selectAttributes.add(new ComponentAttribute("popper-append-to-body", null, null, "-"));
 //        selectAttributes.add(new ComponentAttribute("popper-width", null, null, "-"));
 
-
         List<ComponentEvent> selectEvents = new ArrayList<>();
         selectEvents.add(new ComponentEvent("change", "值改变", "Function(value:string|number,evt?:Event)=>void"));
         selectEvents.add(new ComponentEvent("visible-change", "可视度改变", "Function(value:string|number,evt?:Event)=>void"));
@@ -206,7 +207,7 @@ public class ElementPlusComponents {
 
         // radio
         List<ComponentAttribute> radioButtonAttributes = new ArrayList<>();
-        radioButtonAttributes.add(new ComponentAttribute("label", "单选框的 label 如果value没有值， label则作为value使用", "string/number/boolean", ":::"));
+        radioButtonAttributes.add(new ComponentAttribute("label", "单选框的标签，如果value没有值，label则作为value使用", "string/number/boolean", ":::"));
         radioButtonAttributes.add(new ComponentAttribute("v-model", "选中项绑定值", "string/number/boolean", "-"));
         radioButtonAttributes.add(new ComponentAttribute("disabled", "是否禁用单选框", "boolean", "false"));
         radioButtonAttributes.add(new ComponentAttribute("border", "是否显示边框", "boolean", "false"));
@@ -223,10 +224,10 @@ public class ElementPlusComponents {
         addComponent("el-radio", "单选框", "<el-radio v-model=\"radio\" label=\"1\">备选项</el-radio>", radioButtonAttributes, radioButtonEvents, radioButtonSlots);
 
         List<ComponentAttribute> checkAttributes = new ArrayList<>();
-        checkAttributes.add(new ComponentAttribute("label", "选中状态的值，只有在绑定对象类型为 array 时有效。 如果没有 value， label则作为value使用", "string/number/boolean/object", "-"));
+        checkAttributes.add(new ComponentAttribute("label", "选中状态的值，只有在绑定对象类型为array时有效。 如果没有value，label则作为value使用", "string/number/boolean/object", "-"));
         checkAttributes.add(new ComponentAttribute("v-model", "选中项绑定值", "string/number/boolean", "-"));
         checkAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
-        checkAttributes.add(new ComponentAttribute("size", "Checkbox 的尺寸", "enum,'large' | 'default' | 'small'", "default"));
+        checkAttributes.add(new ComponentAttribute("size", "Checkbox的尺寸", "enum,'large' | 'default' | 'small'", "default"));
         checkAttributes.add(new ComponentAttribute("border", "是否显示边框", "boolean", "false"));
         checkAttributes.add(new ComponentAttribute("checked", "当前是否勾选", "boolean", "false"));
         checkAttributes.add(new ComponentAttribute("indeterminate", "设置不确定状态，仅负责样式控制", "boolean", "false"));
@@ -234,7 +235,7 @@ public class ElementPlusComponents {
         checkAttributes.add(new ComponentAttribute("false-label", "没有选中时的值", "string/number", "-"));
 
         List<ComponentEvent> checkEvents = new ArrayList<>();
-        checkEvents.add(new ComponentEvent("change", "当绑定值变化时触发的事件", "Function(value: string | number | boolean) => void"));
+        checkEvents.add(new ComponentEvent("change", "当绑定值变化时触发的事件", "Function(value:string|number|boolean)=>void"));
 
         List<ComponentSlot> checkSlots = new ArrayList<>();
         checkSlots.add(new ComponentSlot("default", "自定义默认内容"));
@@ -246,17 +247,17 @@ public class ElementPlusComponents {
         tableAttributes.add(new ComponentAttribute("data", "表数据", "array any[]", "[]"));
         tableAttributes.add(new ComponentAttribute("stripe", "是否为斑马纹表格", "boolean", "false"));
         tableAttributes.add(new ComponentAttribute("border", "是否带有纵向边框", "boolean", "false"));
-        tableAttributes.add(new ComponentAttribute("height", "表格高度。默认为自动高度。如果height为number类型，单位px；如果height为string类型，则这个高度会设置为表格的style.height的值，表格的高度会受控于外部样式。", "string/number", "-"));
+        tableAttributes.add(new ComponentAttribute("height", "表格高度。默认为自动高度。", "string/number", "-"));
         tableAttributes.add(new ComponentAttribute("max-height", "表格的最大高度", "string/number", "-"));
         tableAttributes.add(new ComponentAttribute("fit", "列的宽度是否自撑开", "boolean", "true"));
         tableAttributes.add(new ComponentAttribute("show-header", "是否显示表头", "boolean", "true"));
         tableAttributes.add(new ComponentAttribute("highlight-current-row", "是否高亮当前行", "boolean", "false"));
         tableAttributes.add(new ComponentAttribute("current-row-key", "当前行的key", "string/number", "-"));
-        tableAttributes.add(new ComponentAttribute("row-class-name", "行的CSS类名的回调方法，也可以使用字符串为所有行设置一个固定的类名e。", "function({row, rowIndex}) / string", "-"));
+        tableAttributes.add(new ComponentAttribute("row-class-name", "行的CSS类名的回调方法，也可以使用字符串为所有行设置一个固定的类名。", "function({row, rowIndex})/string", "-"));
         tableAttributes.add(new ComponentAttribute("row-style", "行样式的回调方法，也可以使用一个固定的Object为所有行设置一样的样式。", "function({row, rowIndex}) / object", "-"));
         tableAttributes.add(new ComponentAttribute("cell-style", "单元格的样式", "function({row, column, rowIndex, columnIndex}) / object", "-"));
         tableAttributes.add(new ComponentAttribute("header-row-style", "表头行的样式", "function({row, rowIndex}) / object", "-"));
-        tableAttributes.add(new ComponentAttribute("header-cell-style", "表头行的样式的回调方法，也可以使用一个固定的Object为所有表头行设置一样的 Style。", "function({row, column, rowIndex, columnIndex}) / object", "-"));
+        tableAttributes.add(new ComponentAttribute("header-cell-style", "表头行的样式的回调方法。", "function({row,column,rowIndex,columnIndex})/object", "-"));
         tableAttributes.add(new ComponentAttribute("default-expand-all", "是否默认展开所有行", "boolean", "false"));
         tableAttributes.add(new ComponentAttribute("expand-row-keys", "展开行的keys", "array", "-"));
         tableAttributes.add(new ComponentAttribute("default-sort", "默认排序列和顺序", "object", "-"));
@@ -270,70 +271,68 @@ public class ElementPlusComponents {
         tableAttributes.add(new ComponentAttribute("lazy", "是否使用懒加载", "boolean", "false"));
         tableAttributes.add(new ComponentAttribute("load", "加载子数据的函数", "function(row, treeNode, resolve)", "-"));
 
-
         List<ComponentEvent> tableEvents = new ArrayList<>();
-        tableEvents.add(new ComponentEvent("select", "当用户手动勾选数据行的复选框时触发", "(selection, row)"));
-        tableEvents.add(new ComponentEvent("select-all", "当用户手动勾选全选复选框时触发", "(selection)"));
-        tableEvents.add(new ComponentEvent("selection-change", "当选择项发生变化时触发", "(selection)"));
-        tableEvents.add(new ComponentEvent("cell-mouse-enter", "当单元格 hover 进入时触发", "(row, column, cell, event)"));
-        tableEvents.add(new ComponentEvent("cell-mouse-leave", "当单元格 hover 离开时触发", "(row, column, cell, event)"));
-        tableEvents.add(new ComponentEvent("cell-click", "当单元格被点击时触发", "(row, column, cell, event)"));
-        tableEvents.add(new ComponentEvent("cell-dblclick", "当单元格被双击时触发", "(row, column, cell, event)"));
-        tableEvents.add(new ComponentEvent("row-click", "当某一行被点击时触发", "(row, column, event)"));
-        tableEvents.add(new ComponentEvent("row-dblclick", "当某一行被双击时触发", "(row, column, event)"));
-        tableEvents.add(new ComponentEvent("header-click", "当某一列的头部被点击时触发", "(column, event)"));
-        tableEvents.add(new ComponentEvent("header-contextmenu", "当某一列的头部被右击时触发", "(column, event)"));
-        tableEvents.add(new ComponentEvent("sort-change", "当排序条件发生变化时触发", "({ column, prop, order })"));
-        tableEvents.add(new ComponentEvent("filter-change", "当过滤条件发生变化时触发", "(filters)"));
-        tableEvents.add(new ComponentEvent("current-change", "当当前行发生变化时触发", "(currentRow, oldCurrentRow)"));
-        tableEvents.add(new ComponentEvent("header-dragend", "当拖动表头结束是触发", "(newWidth, oldWidth, column, event)"));
-        tableEvents.add(new ComponentEvent("expand-change", "当用户对某一行展开或者关闭时会触发", "(row, expanded)"));
+        tableEvents.add(new ComponentEvent("select", "当用户手动勾选数据行的复选框时触发", "Function(selection, row)"));
+        tableEvents.add(new ComponentEvent("select-all", "当用户手动勾选全选复选框时触发", "Function(selection)"));
+        tableEvents.add(new ComponentEvent("selection-change", "当选择项发生变化时触发", "Function(selection)"));
+        tableEvents.add(new ComponentEvent("cell-mouse-enter", "当单元格hover进入时触发", "Function(row, column, cell, event)"));
+        tableEvents.add(new ComponentEvent("cell-mouse-leave", "当单元格hover离开时触发", "Function(row, column, cell, event)"));
+        tableEvents.add(new ComponentEvent("cell-click", "当单元格被点击时触发", "Function(row, column, cell, event)"));
+        tableEvents.add(new ComponentEvent("cell-dblclick", "当单元格被双击时触发", "Function(row, column, cell, event)"));
+        tableEvents.add(new ComponentEvent("row-click", "当某一行被点击时触发", "Function(row, column, event)"));
+        tableEvents.add(new ComponentEvent("row-dblclick", "当某一行被双击时触发", "Function(row, column, event)"));
+        tableEvents.add(new ComponentEvent("header-click", "当某一列的头部被点击时触发", "Function(column, event)"));
+        tableEvents.add(new ComponentEvent("header-contextmenu", "当某一列的头部被右击时触发", "Function(column, event)"));
+        tableEvents.add(new ComponentEvent("sort-change", "当排序条件发生变化时触发", "Function({ column, prop, order })"));
+        tableEvents.add(new ComponentEvent("filter-change", "当过滤条件发生变化时触发", "Function(filters)"));
+        tableEvents.add(new ComponentEvent("current-change", "当当前行发生变化时触发", "Function(currentRow, oldCurrentRow)"));
+        tableEvents.add(new ComponentEvent("header-dragend", "当拖动表头结束是触发", "Function(newWidth, oldWidth, column, event)"));
+        tableEvents.add(new ComponentEvent("expand-change", "当用户对某一行展开或者关闭时会触发", "Function(row, expanded)"));
 
         List<ComponentSlot> tableSlots = new ArrayList<>();
         tableSlots.add(new ComponentSlot("default", "自定义默认内容"));
-        tableSlots.add(new ComponentSlot("append", "插入至表格最后一行之后的内容， 如果需要对表格的内容进行无限滚动操作，可能需要用到这个 slot。 若表格有合计行，该 slot 会位于合计行之上。"));
+        tableSlots.add(new ComponentSlot("append", "插入至表格最后一行之后的内容， 如果需要对表格的内容进行无限滚动操作，可能需要用到这个slot。 若表格有合计行，该slot会位于合计行之上。"));
         tableSlots.add(new ComponentSlot("empty", "当数据为空时自定义的内容"));
 
         addComponent("el-table", "表格", "<el-table :data=\"tableData\">\n  <el-table-column prop=\"name\" label=\"名称\"/>\n</el-table>", tableAttributes, tableEvents, tableSlots);
 
         // table-column
-
         List<ComponentAttribute> tableColumnAttributes = new ArrayList<>();
-        tableColumnAttributes.add(new ComponentAttribute("type", "对应列的类型", "enum,'selection' | 'index' | 'expand'", "-"));
-        tableColumnAttributes.add(new ComponentAttribute("index", "如果设置了 type=index，可以通过该属性设置起始索引", "number / function(index)", "1"));
+        tableColumnAttributes.add(new ComponentAttribute("type", "对应列的类型", "enum,'selection'|'index'|'expand'", "-"));
+        tableColumnAttributes.add(new ComponentAttribute("index", "如果设置了type=index，可以通过该属性设置起始索引", "number/function(index)", "1"));
         tableColumnAttributes.add(new ComponentAttribute("label", "显示的标题", "string", "-"));
         tableColumnAttributes.add(new ComponentAttribute("prop", "对应列的字段名", "string", "-"));
         tableColumnAttributes.add(new ComponentAttribute("width", "对应列的宽度", "string/number", "-"));
         tableColumnAttributes.add(new ComponentAttribute("min-width", "对应列的最小宽度", "string/number", "-"));
-        tableColumnAttributes.add(new ComponentAttribute("fixed", "固定列的位置", "enum,boolean,'left' | 'right'", "-"));
+        tableColumnAttributes.add(new ComponentAttribute("fixed", "固定列的位置", "enum,boolean,'left'|'right'", "-"));
         tableColumnAttributes.add(new ComponentAttribute("sortable", "对应列是否可以排序", "boolean/string", "false"));
         tableColumnAttributes.add(new ComponentAttribute("resizable", "对应列是否可以通过拖动改变宽度", "boolean", "true"));
         tableColumnAttributes.add(new ComponentAttribute("formatter", "用来格式化内容", "function(row, column, cellValue, index)", "-"));
         tableColumnAttributes.add(new ComponentAttribute("show-overflow-tooltip", "当内容过长被隐藏时显示 tooltip", "boolean / object", "false"));
-        tableColumnAttributes.add(new ComponentAttribute("align", "对齐方式", "enum,'left' | 'center' | 'right'", "left"));
-        tableColumnAttributes.add(new ComponentAttribute("header-align", "表头对齐方式", "enum,'left' | 'center' | 'right'", "-"));
-        tableColumnAttributes.add(new ComponentAttribute("class-name", "列的 className", "string", "-"));
+        tableColumnAttributes.add(new ComponentAttribute("align", "对齐方式", "enum,'left'|'center'|'right'", "left"));
+        tableColumnAttributes.add(new ComponentAttribute("header-align", "表头对齐方式", "enum,'left'|'center'|'right'", "-"));
+        tableColumnAttributes.add(new ComponentAttribute("class-name", "列的类名", "string", "-"));
 
         List<ComponentEvent> tableColumnEvents = new ArrayList<>();
-        tableColumnEvents.add(new ComponentEvent("header-click", "当点击表头时触发", "(column, event)"));
-        tableColumnEvents.add(new ComponentEvent("resize-proxy-click", "当拖动表头改变宽度时触发", "(column, event)"));
+        tableColumnEvents.add(new ComponentEvent("header-click", "当点击表头时触发", "Function(column, event)"));
+        tableColumnEvents.add(new ComponentEvent("resize-proxy-click", "当拖动表头改变宽度时触发", "Function(column, event)"));
 
         List<ComponentSlot> tableColumnSlots = new ArrayList<>();
         tableColumnSlots.add(new ComponentSlot("default", "自定义列的内容"));
         tableColumnSlots.add(new ComponentSlot("header", "自定义表头的内容"));
-        tableColumnSlots.add(new ComponentSlot("filter-icon", "自定义 filter 图标"));
-        tableColumnSlots.add(new ComponentSlot("expand", "展开列的自定义内容 从 v2.13.2 开始支持 expandable 属性"));
+        tableColumnSlots.add(new ComponentSlot("filter-icon", "自定义filter图标"));
+        tableColumnSlots.add(new ComponentSlot("expand", "展开列的自定义内容从v2.13.2开始支持expandable属性"));
 
         addComponent("el-table-column", "表格列", "<el-table-column prop=\"prop\" label=\"列标题\"/>", tableColumnAttributes, tableColumnEvents, tableColumnSlots);
 
-        // tag
+        // el-tag
         List<ComponentAttribute> tagAttributes = new ArrayList<>();
-        tagAttributes.add(new ComponentAttribute("type", "主题", "enum,'success' | 'info' | 'warning' | 'danger' | 'default'", "-"));
+        tagAttributes.add(new ComponentAttribute("type", "主题", "enum,'success'|'info'|'warning'|'danger'|'default'", "-"));
         tagAttributes.add(new ComponentAttribute("closable", "是否可关闭", "boolean", "false"));
         tagAttributes.add(new ComponentAttribute("hit", "是否有描边", "boolean", "false"));
         tagAttributes.add(new ComponentAttribute("color", "背景色", "string", "-"));
-        tagAttributes.add(new ComponentAttribute("size", "尺寸", "enum,'large' | 'default' | 'small'", "-"));
-        tagAttributes.add(new ComponentAttribute("effect", "主题，可选 plain / dark / light / lighten", "enum,'plain' | 'dark' | 'light' | 'lighten'", "light"));
+        tagAttributes.add(new ComponentAttribute("size", "尺寸", "enum,'large'|'default'|'small'", "-"));
+        tagAttributes.add(new ComponentAttribute("effect", "主题，可选plain/dark/light/lighten", "enum,'plain'|'dark'|'light'|'lighten'", "light"));
         tagAttributes.add(new ComponentAttribute("disable-transitions", "是否禁用渐变动画", "boolean", "false"));
         tagAttributes.add(new ComponentAttribute("round", "是否为圆角", "boolean", "false"));
 
@@ -349,17 +348,17 @@ public class ElementPlusComponents {
         // el-progress 进度条
         List<ComponentAttribute> progressAttributes = new ArrayList<>();
         progressAttributes.add(new ComponentAttribute("percentage", "百分比，必填，0-100", "number", "0"));
-        progressAttributes.add(new ComponentAttribute("type", "进度条类型", "enum,'line' | 'circle' | 'dashboard'", "line"));
+        progressAttributes.add(new ComponentAttribute("type", "进度条类型", "enum,'line'|'circle'|'dashboard'", "line"));
         progressAttributes.add(new ComponentAttribute("stroke-width", "进度条的宽度", "number", "6"));
-        progressAttributes.add(new ComponentAttribute("color", "进度条的颜色，支持 hex/rgb/hsl/hsla，优先级高于 status", "string / function(percentage)", "-"));
+        progressAttributes.add(new ComponentAttribute("color", "进度条的颜色，支持 hex/rgb/hsl/hsla，优先级高于 status", "string/function(percentage)", "-"));
         progressAttributes.add(new ComponentAttribute("show-text", "是否显示进度条内的文字", "boolean", "true"));
-        progressAttributes.add(new ComponentAttribute("text-inside", "进度条内的文字是否内置，仅 type=line 时有效", "boolean", "false"));
-        progressAttributes.add(new ComponentAttribute("status", "进度条当前状态", "enum,'success' | 'exception' | 'warning'", "-"));
+        progressAttributes.add(new ComponentAttribute("text-inside", "进度条内的文字是否内置，仅type=line时有效", "boolean", "false"));
+        progressAttributes.add(new ComponentAttribute("status", "进度条当前状态", "enum,'success'|'exception'|'warning'", "-"));
         progressAttributes.add(new ComponentAttribute("indeterminate", "是否为动画进度条", "boolean", "false"));
-        progressAttributes.add(new ComponentAttribute("duration", "动画持续时间，单位毫秒，仅 indeterminate 时有效", "number", "3000"));
+        progressAttributes.add(new ComponentAttribute("duration", "动画持续时间，单位毫秒，仅indeterminate时有效", "number", "3000"));
 
         List<ComponentEvent> progressEvents = new ArrayList<>();
-        progressEvents.add(new ComponentEvent("change", "进度条百分比变化时触发", "(percentage)"));
+        progressEvents.add(new ComponentEvent("change", "进度条百分比变化时触发", "Function(percentage)"));
 
         List<ComponentSlot> progressSlots = new ArrayList<>();
         progressSlots.add(new ComponentSlot("default", "自定义内容"));
@@ -379,23 +378,23 @@ public class ElementPlusComponents {
         treeAttributes.add(new ComponentAttribute("default-checked-keys", "默认勾选的节点的 key 的数组", "array", "-"));
         treeAttributes.add(new ComponentAttribute("show-checkbox", "节点是否可被选择", "boolean", "false"));
         treeAttributes.add(new ComponentAttribute("check-strictly", "在显示复选框的情况下，是否严格的遵循父子不互相关联的做法", "boolean", "false"));
-        treeAttributes.add(new ComponentAttribute("filter-node-method", "对树节点进行筛选时执行的方法，返回 true 表示此节点可用", "function(value, data, node)", "-"));
+        treeAttributes.add(new ComponentAttribute("filter-node-method", "对树节点进行筛选时执行的方法，返回true表示此节点可用", "function(value, data, node)", "-"));
         treeAttributes.add(new ComponentAttribute("accordion", "是否每次只展开一个节点", "boolean", "false"));
         treeAttributes.add(new ComponentAttribute("indent", "相邻级节点间的水平缩进，单位为像素", "number", "16"));
         treeAttributes.add(new ComponentAttribute("lazy", "是否使用懒加载", "boolean", "false"));
         treeAttributes.add(new ComponentAttribute("load", "加载子树数据的方法，仅当 lazy 为 true 时生效", "function(node, resolve)", "-"));
 
         List<ComponentEvent> treeEvents = new ArrayList<>();
-        treeEvents.add(new ComponentEvent("node-click", "节点被点击时的回调", "(data, node, instance)"));
-        treeEvents.add(new ComponentEvent("node-contextmenu", "当某一节点被鼠标右键点击时触发", "(event, data, node, instance)"));
-        treeEvents.add(new ComponentEvent("check-change", "当复选框被点击时触发", "(data, checked, indeterminate)"));
-        treeEvents.add(new ComponentEvent("check", "当复选框状态改变时触发", "(data, node, instance)"));
-        treeEvents.add(new ComponentEvent("current-change", "当前选中节点变化时触发", "(data, node)"));
-        treeEvents.add(new ComponentEvent("node-expand", "节点被展开时触发", "(data, node, instance)"));
-        treeEvents.add(new ComponentEvent("node-collapse", "节点被关闭时触发", "(data, node, instance)"));
-        treeEvents.add(new ComponentEvent("node-drag-start", "节点开始拖拽时触发", "(node, event)"));
-        treeEvents.add(new ComponentEvent("node-drag-end", "拖拽结束时触发", "(draggedNode, targetNode, event)"));
-        treeEvents.add(new ComponentEvent("node-drop", "节点拖拽成功时触发", "(draggedNode, targetNode, direction, event)"));
+        treeEvents.add(new ComponentEvent("node-click", "节点被点击时的回调", "Function(data, node, instance)"));
+        treeEvents.add(new ComponentEvent("node-contextmenu", "当某一节点被鼠标右键点击时触发", "Function(event, data, node, instance)"));
+        treeEvents.add(new ComponentEvent("check-change", "当复选框被点击时触发", "Function(data, checked, indeterminate)"));
+        treeEvents.add(new ComponentEvent("check", "当复选框状态改变时触发", "Function(data, node, instance)"));
+        treeEvents.add(new ComponentEvent("current-change", "当前选中节点变化时触发", "Function(data, node)"));
+        treeEvents.add(new ComponentEvent("node-expand", "节点被展开时触发", "Function(data, node, instance)"));
+        treeEvents.add(new ComponentEvent("node-collapse", "节点被关闭时触发", "Function(data, node, instance)"));
+        treeEvents.add(new ComponentEvent("node-drag-start", "节点开始拖拽时触发", "Function(node, event)"));
+        treeEvents.add(new ComponentEvent("node-drag-end", "拖拽结束时触发", "Function(draggedNode, targetNode, event)"));
+        treeEvents.add(new ComponentEvent("node-drop", "节点拖拽成功时触发", "Function(draggedNode, targetNode, direction, event)"));
 
         List<ComponentSlot> treeSlots = new ArrayList<>();
         treeSlots.add(new ComponentSlot("default", "自定义树节点的内容。"));
@@ -408,8 +407,8 @@ public class ElementPlusComponents {
         paginationAttributes.add(new ComponentAttribute("total", "总条目数", "number", "-"));
         paginationAttributes.add(new ComponentAttribute("page-size", "每页显示条目数", "number", "10"));
         paginationAttributes.add(new ComponentAttribute("pager-count", "页码按钮的数量，当总页数超过该值时会折叠", "number", "7"));
-        paginationAttributes.add(new ComponentAttribute("current-page", "当前页数，支持 .sync 修饰符", "number", "1"));
-        paginationAttributes.add(new ComponentAttribute("layout", "组件布局，子组件名用逗号分隔", "string", "prev, pager, next, jumper, ->, total"));
+        paginationAttributes.add(new ComponentAttribute("current-page", "当前页数，支持.sync 修饰符", "number", "1"));
+        paginationAttributes.add(new ComponentAttribute("layout", "组件布局，子组件名用逗号分隔", "string", "prev,pager,next,jumper,->,total"));
         paginationAttributes.add(new ComponentAttribute("page-sizes", "每页显示个数选择器的选项设置", "number[]", "[10, 20, 30, 40, 50, 100]"));
         paginationAttributes.add(new ComponentAttribute("popper-class", "每页显示个数选择器的下拉类名", "string", "-"));
         paginationAttributes.add(new ComponentAttribute("prev-text", "替代图标显示的上一页文字", "string", "-"));
@@ -418,35 +417,35 @@ public class ElementPlusComponents {
         paginationAttributes.add(new ComponentAttribute("hide-on-single-page", "只有一页时是否隐藏", "boolean", "false"));
 
         List<ComponentEvent> paginationEvents = new ArrayList<>();
-        paginationEvents.add(new ComponentEvent("current-change", "current-page 改变时触发", "(currentPage)"));
-        paginationEvents.add(new ComponentEvent("size-change", "page-size 改变时触发", "(pageSize)"));
-        paginationEvents.add(new ComponentEvent("prev-click", "用户点击上一页按钮时触发", "(currentPage)"));
-        paginationEvents.add(new ComponentEvent("next-click", "用户点击下一页按钮时触发", "(currentPage)"));
+        paginationEvents.add(new ComponentEvent("current-change", "current-page改变时触发", "Function(currentPage)"));
+        paginationEvents.add(new ComponentEvent("size-change", "page-size改变时触发", "Function(pageSize)"));
+        paginationEvents.add(new ComponentEvent("prev-click", "用户点击上一页按钮时触发", "Function(currentPage)"));
+        paginationEvents.add(new ComponentEvent("next-click", "用户点击下一页按钮时触发", "Function(currentPage)"));
 
         List<ComponentSlot> paginationSlots = new ArrayList<>();
-        paginationSlots.add(new ComponentSlot("default", "自定义内容 设置文案，需要在 layout 中列出 slot"));
+        paginationSlots.add(new ComponentSlot("default", "自定义内容设置文案，需要在layout中列出slot"));
 
 
         addComponent("el-pagination", "分页", "<el-pagination :current-page=\"1\" :total=\"100\"/>", paginationAttributes, paginationEvents, paginationSlots);
 
         // el-menu 导航菜单
         List<ComponentAttribute> menuAttributes = new ArrayList<>();
-        menuAttributes.add(new ComponentAttribute("mode", "菜单展示模式", "enum,'horizontal' | 'vertical'", "vertical"));
-        menuAttributes.add(new ComponentAttribute("default-active", "当前激活菜单的 index", "string", "-"));
-        menuAttributes.add(new ComponentAttribute("default-openeds", "当前打开的子菜单 index 的数组", "array", "-"));
+        menuAttributes.add(new ComponentAttribute("mode", "菜单展示模式", "enum,'horizontal'|'vertical'", "vertical"));
+        menuAttributes.add(new ComponentAttribute("default-active", "当前激活菜单的index", "string", "-"));
+        menuAttributes.add(new ComponentAttribute("default-openeds", "当前打开的子菜单index的数组", "array", "-"));
         menuAttributes.add(new ComponentAttribute("unique-opened", "是否只保持一个子菜单的展开", "boolean", "false"));
-        menuAttributes.add(new ComponentAttribute("menu-trigger", "子菜单展开的触发方式（仅 mode 为 vertical 时有效）", "enum,'hover' | 'click'", "hover"));
-        menuAttributes.add(new ComponentAttribute("collapse", "是否水平折叠收起菜单（仅 mode 为 vertical 时可用）", "boolean", "false"));
-        menuAttributes.add(new ComponentAttribute("background-color", "菜单的背景色（仅支持 hex 格式）", "string", "-"));
-        menuAttributes.add(new ComponentAttribute("text-color", "菜单的文字颜色（仅支持 hex 格式）", "string", "-"));
-        menuAttributes.add(new ComponentAttribute("active-text-color", "当前激活菜单的文字颜色（仅支持 hex 格式）", "string", "-"));
-        menuAttributes.add(new ComponentAttribute("ellipsis", "是否省略溢出菜单（仅 horizontal 模式有效）", "boolean", "true"));
+        menuAttributes.add(new ComponentAttribute("menu-trigger", "子菜单展开的触发方式（仅mode为vertical 时有效）", "enum,'hover' | 'click'", "hover"));
+        menuAttributes.add(new ComponentAttribute("collapse", "是否水平折叠收起菜单（仅mode为vertical时可用）", "boolean", "false"));
+        menuAttributes.add(new ComponentAttribute("background-color", "菜单的背景色（仅支持hex格式）", "string", "-"));
+        menuAttributes.add(new ComponentAttribute("text-color", "菜单的文字颜色（仅支持hex格式）", "string", "-"));
+        menuAttributes.add(new ComponentAttribute("active-text-color", "当前激活菜单的文字颜色（仅支持hex格式）", "string", "-"));
+        menuAttributes.add(new ComponentAttribute("ellipsis", "是否省略溢出菜单（仅horizontal模式有效）", "boolean", "true"));
         menuAttributes.add(new ComponentAttribute("ellipsis-icon", "省略图标组件名称", "string", "ArrowDown"));
 
         List<ComponentEvent> menuEvents = new ArrayList<>();
-        menuEvents.add(new ComponentEvent("open", "子菜单展开的回调", "(index, indexPath)"));
-        menuEvents.add(new ComponentEvent("close", "子菜单收起的回调", "(index, indexPath)"));
-        menuEvents.add(new ComponentEvent("select", "菜单激活回调", "(index, indexPath, item)"));
+        menuEvents.add(new ComponentEvent("open", "子菜单展开的回调", "Function(index, indexPath)"));
+        menuEvents.add(new ComponentEvent("close", "子菜单收起的回调", "Function(index, indexPath)"));
+        menuEvents.add(new ComponentEvent("select", "菜单激活回调", "Function(index, indexPath, item)"));
 
         List<ComponentSlot> menuSlots = new ArrayList<>();
         menuSlots.add(new ComponentSlot("default", "自定义默认内容"));
@@ -458,10 +457,10 @@ public class ElementPlusComponents {
         menuItemAttributes.add(new ComponentAttribute("index", "唯一标志", "string/null", "-"));
         menuItemAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
         menuItemAttributes.add(new ComponentAttribute("icon", "图标类名", "string/component", "-"));
-        menuItemAttributes.add(new ComponentAttribute("route", "Vue Router 对象，支持 path/to/redirect 等配置", "object", "-"));
+        menuItemAttributes.add(new ComponentAttribute("route", "Vue Router对象，支持 path/to/redirect等配置", "object", "-"));
 
         List<ComponentEvent> menuItemEvents = new ArrayList<>();
-        menuItemEvents.add(new ComponentEvent("click", "点击菜单项时触发", "(index, indexPath, item)"));
+        menuItemEvents.add(new ComponentEvent("click", "点击菜单项时触发", "Function(index, indexPath, item)"));
 
         List<ComponentSlot> menuItemSlots = new ArrayList<>();
         menuItemSlots.add(new ComponentSlot("default", "自定义默认内容"));
@@ -481,8 +480,8 @@ public class ElementPlusComponents {
 
 // el-breadcrumb-item 面包屑项
         List<ComponentAttribute> breadcrumbItemAttributes = new ArrayList<>();
-        breadcrumbItemAttributes.add(new ComponentAttribute("to", "路由跳转对象，参考 Vue Router 的 to", "string/object", "-"));
-        breadcrumbItemAttributes.add(new ComponentAttribute("replace", "是否使用 replace 模式（router.replace）进行导航", "boolean", "false"));
+        breadcrumbItemAttributes.add(new ComponentAttribute("to", "路由跳转对象，参考Vue Router的to", "string/object", "-"));
+        breadcrumbItemAttributes.add(new ComponentAttribute("replace", "是否使用replace模式（router.replace）进行导航", "boolean", "false"));
 
         List<ComponentSlot> breadcrumbItemSlots = new ArrayList<>();
         breadcrumbItemSlots.add(new ComponentSlot("default", "自定义默认内容"));
@@ -499,10 +498,10 @@ public class ElementPlusComponents {
         tabsAttributes.add(new ComponentAttribute("lazy", "标签是否延迟渲染", "boolean", "false"));
 
         List<ComponentEvent> tabsEvents = new ArrayList<>();
-        tabsEvents.add(new ComponentEvent("tab-click", "tab 被选中时触发", "(pane, ev)"));
-        tabsEvents.add(new ComponentEvent("tab-change", "tab 切换时触发", "(name)"));
-        tabsEvents.add(new ComponentEvent("edit", "tab 新增或删除时触发", "(paneName, action)"));
-        tabsEvents.add(new ComponentEvent("remove-tab", "点击 tab 的删除按钮时触发", "(paneName)"));
+        tabsEvents.add(new ComponentEvent("tab-click", "tab被选中时触发", "Function(pane, ev)"));
+        tabsEvents.add(new ComponentEvent("tab-change", "tab切换时触发", "Function(name)"));
+        tabsEvents.add(new ComponentEvent("edit", "tab 新增或删除时触发", "Function(paneName, action)"));
+        tabsEvents.add(new ComponentEvent("remove-tab", "点击tab的删除按钮时触发", "Function(paneName)"));
 
         List<ComponentSlot> tabsSlots = new ArrayList<>();
         tabsSlots.add(new ComponentSlot("default", "默认插槽"));
@@ -520,7 +519,7 @@ public class ElementPlusComponents {
         tabPaneAttributes.add(new ComponentAttribute("lazy", "内容是否延迟渲染", "boolean", "false"));
 
         List<ComponentEvent> tabPaneEvents = new ArrayList<>();
-        tabPaneEvents.add(new ComponentEvent("click", "tab 被点击时触发", "(tab, ev)"));
+        tabPaneEvents.add(new ComponentEvent("click", "tab 被点击时触发", "Function(tab, ev)"));
 
         List<ComponentSlot> tabPaneSlots = new ArrayList<>();
         tabPaneSlots.add(new ComponentSlot("default", "Tab-pane 的内容"));
@@ -541,7 +540,7 @@ public class ElementPlusComponents {
         alertAttributes.add(new ComponentAttribute("effect", "提供的主题", "enum,'light' | 'dark'", "light"));
 
         List<ComponentEvent> alertEvents = new ArrayList<>();
-        alertEvents.add(new ComponentEvent("close", "关闭 alert 时触发", "(event)"));
+        alertEvents.add(new ComponentEvent("close", "关闭alert时触发", "Function(event)"));
 
         List<ComponentSlot> alertSlots = new ArrayList<>();
         alertSlots.add(new ComponentSlot("default", "Alert 内容描述"));
@@ -571,10 +570,12 @@ public class ElementPlusComponents {
         dialogAttributes.add(new ComponentAttribute("overflow", "是否超出视口顶部或底部", "boolean", "false"));
 
         List<ComponentEvent> dialogEvents = new ArrayList<>();
-        dialogEvents.add(new ComponentEvent("open", "对话框打开的回调", "()"));
-        dialogEvents.add(new ComponentEvent("close", "对话框关闭的回调", "()"));
-        dialogEvents.add(new ComponentEvent("closed", "对话框关闭动画结束时的回调", "()"));
-        dialogEvents.add(new ComponentEvent("update:visible", "visible 属性更新时触发", "(visible)"));
+        dialogEvents.add(new ComponentEvent("open", "对话框打开的回调", "Function() => void"));
+        dialogEvents.add(new ComponentEvent("opened", "Dialog打开动画结束时的回调", "Function() => void"));
+        dialogEvents.add(new ComponentEvent("close", "对话框关闭的回调", "Function() => void"));
+        dialogEvents.add(new ComponentEvent("closed", "对话框关闭动画结束时的回调", "Function() => void"));
+        dialogEvents.add(new ComponentEvent("open-auto-focus", "输入焦点聚焦在 Dialog 内容时的回调", "Function() => void"));
+        dialogEvents.add(new ComponentEvent("close-auto-focus", "输入焦点从 Dialog 内容失焦时的回调", "Function() => void"));
 
         List<ComponentSlot> dialogSlots = new ArrayList<>();
         dialogSlots.add(new ComponentSlot("default", "对话框的默认内容"));
@@ -604,10 +605,15 @@ public class ElementPlusComponents {
         drawerAttributes.add(new ComponentAttribute("z-index", "遮罩层的 z-index", "number", "-"));
 
         List<ComponentEvent> drawerEvents = new ArrayList<>();
-        drawerEvents.add(new ComponentEvent("open", "抽屉打开的回调", "()"));
-        drawerEvents.add(new ComponentEvent("close", "抽屉关闭的回调", "()"));
-        drawerEvents.add(new ComponentEvent("closed", "抽屉关闭动画结束时的回调", "()"));
-        drawerEvents.add(new ComponentEvent("update:modelValue", "modelValue 属性更新时触发", "(modelValue)"));
+        drawerEvents.add(new ComponentEvent("open", "抽屉打开的回调", "Function() => void"));
+        drawerEvents.add(new ComponentEvent("opened", "Drawer打开动画结束时的回调", "Function() => void"));
+        drawerEvents.add(new ComponentEvent("close", "Drawer关闭的回调", "Function() => void"));
+        drawerEvents.add(new ComponentEvent("closed", "Drawer关闭动画结束时的回调", "Function() => void"));
+        drawerEvents.add(new ComponentEvent("open-auto-focus", "输入焦点聚焦在 Drawer 内容时的回调", "Function() => void"));
+        drawerEvents.add(new ComponentEvent("close-auto-focus", "输入焦点从 Drawer 内容失焦时的回调", "Function() => void"));
+        drawerEvents.add(new ComponentEvent("resize-start", "当开始调整大小时触发（当启用 resizable 时）", "Function(evt: MouseEvent, size: number) => void"));
+        drawerEvents.add(new ComponentEvent("resize", "modelValue 调整大小时触发（启用 resizable 时）", "Function(evt: MouseEvent, size: number) => void"));
+        drawerEvents.add(new ComponentEvent("resize-end", "当调整大小结束时触发（当启用 resizable 时）", "Function(evt: MouseEvent, size: number) => void"));
 
         List<ComponentSlot> drawerSlots = new ArrayList<>();
         drawerSlots.add(new ComponentSlot("default", "Drawer 的内容"));
@@ -635,16 +641,23 @@ public class ElementPlusComponents {
         formAttributes.add(new ComponentAttribute("scroll-into-view", "验证失败时滚动到指定字段", "string", "-"));
 
         List<ComponentEvent> formEvents = new ArrayList<>();
-        formEvents.add(new ComponentEvent("validate", "任一表单项被校验后触发", "(prop, isValid, errorMsg)"));
-        formEvents.add(new ComponentEvent("validate-field", "对应表单项被校验后触发", "(prop, isValid, errorMsg)"));
-        formEvents.add(new ComponentEvent("clear-validate", "移除表单项的校验结果时触发", "(prop)"));
-        formEvents.add(new ComponentEvent("reset-fields", "重置表单项时触发", "()"));
+        formEvents.add(new ComponentEvent("validate", "任一表单项被校验后触发", "Function(prop: FormItemProp, isValid: boolean, message: string) => void"));
 
         List<ComponentSlot> formSlots = new ArrayList<>();
         formSlots.add(new ComponentSlot("default", "自定义默认内容"));
 
+        List<ComponentExpose> formExposes = new ArrayList<>();
+        formExposes.add(new ComponentExpose("validate", "对整个表单的内容进行验证。 接收一个回调函数，或返回Promise。", "Function(callback?: FormValidateCallback) => Promise<void>"));
+        formExposes.add(new ComponentExpose("validateField", "验证具体的某个字段。", "Function(props?: Arrayable<FormItemProp> | undefined, callback?: FormValidateCallback | undefined) => FormValidationResult"));
+        formExposes.add(new ComponentExpose("resetFields", "重置该表单项，将其值重置为初始值，并移除校验结果", "Function(props?: Arrayable<FormItemProp> | undefined) => void"));
+        formExposes.add(new ComponentExpose("scrollToField", "滚动到指定的字段", "Function(prop: FormItemProp) => void"));
+        formExposes.add(new ComponentExpose("clearValidate", "清理某个字段的表单验证信息。", "Function(props?: Arrayable<FormItemProp> | undefined) => void"));
+        formExposes.add(new ComponentExpose("fields", "获取所有字段的 context。", "array FormItemContext[]"));
+        formExposes.add(new ComponentExpose("getField", "获取字段的 context", "Function(prop: FormItemProp) => FormItemContext | undefined"));
+        formExposes.add(new ComponentExpose("setInitialValues", "设置表单字段的初始值。 当调用 resetFields 时，字段将重置为这些值。", "Function(initModel: Record<string, any>) => void"));
+
         addComponent("el-form", "表单",
-                "<el-form :model=\"form\" :rules=\"rules\">\n  <el-form-item label=\"名称\" prop=\"name\">\n    <el-input v-model=\"form.name\"/>\n  </el-form-item>\n</el-form>", formAttributes, formEvents, formSlots);
+                "<el-form :model=\"form\" :rules=\"rules\">\n  <el-form-item label=\"名称\" prop=\"name\">\n<el-input v-model=\"form.name\"/>\n  </el-form-item>\n</el-form>", formAttributes, formEvents, formSlots, new ArrayList<>(), formExposes);
 
 // el-form-item 表单项
         List<ComponentAttribute> formItemAttributes = new ArrayList<>();
@@ -667,7 +680,16 @@ public class ElementPlusComponents {
         formItemSlots.add(new ComponentSlot("label", "标签位置显示的内容"));
         formItemSlots.add(new ComponentSlot("error", "验证错误信息的显示内容"));
 
-        addComponent("el-form-item", "表单项", "<el-form-item label=\"名称\" prop=\"name\">\n  <el-input v-model=\"form.name\"/>\n</el-form-item>", formItemAttributes, formItemEvents, formItemSlots);
+        List<ComponentExpose> formItemExposes = new ArrayList<>();
+        formItemExposes.add(new ComponentExpose("size", "表单项大小", "ComputedRef<'' | 'large' | 'default' | 'small'>"));
+        formItemExposes.add(new ComponentExpose("validateMessage", "校验消息", "Ref<string>"));
+        formItemExposes.add(new ComponentExpose("validateState", "校验状态", "Ref<'' | 'error' | 'validating' | 'success'>"));
+        formItemExposes.add(new ComponentExpose("validate", "验证表单项", "Function(trigger: string, callback?: FormValidateCallback | undefined) => FormValidationResult"));
+        formItemExposes.add(new ComponentExpose("resetField", "对该表单项进行重置，将其值重置为初始值并移除校验结果", "Function() => void"));
+        formItemExposes.add(new ComponentExpose("clearValidate", "移除该表单项的校验结果", "Function() => void"));
+        formItemExposes.add(new ComponentExpose("setInitialValue", "设置表单字段的初始值。 当调用 resetFields 时，字段将重置为这些值。", "Function(value: any) => void"));
+
+        addComponent("el-form-item", "表单项", "<el-form-item label=\"名称\" prop=\"name\">\n  <el-input v-model=\"form.name\"/>\n</el-form-item>", formItemAttributes, formItemEvents, formItemSlots, new ArrayList<>(), formExposes);
 
 // el-switch 开关
         List<ComponentAttribute> switchAttributes = new ArrayList<>();
@@ -697,8 +719,11 @@ public class ElementPlusComponents {
         switchSlots.add(new ComponentSlot("active", "自定义 on 状态的内容"));
         switchSlots.add(new ComponentSlot("inactive", "自定义 off 状态的内容"));
 
+        List<ComponentExpose> switchExposes = new ArrayList<>();
+        switchExposes.add(new ComponentExpose("focus", "手动 focus 到 switch 组件", "Function() => void"));
 
-        addComponent("el-switch", "开关", "<el-switch v-model=\"value\"/>", switchAttributes, switchEvents, switchSlots);
+
+        addComponent("el-switch", "开关", "<el-switch v-model=\"value\"/>", switchAttributes, switchEvents, switchSlots, new ArrayList<>(), switchExposes);
 
 // el-slider 滑块
         List<ComponentAttribute> sliderAttributes = new ArrayList<>();
@@ -721,12 +746,12 @@ public class ElementPlusComponents {
         sliderAttributes.add(new ComponentAttribute("marks", "标记，key 为数值，value 为内容", "object", "-"));
 
         List<ComponentEvent> sliderEvents = new ArrayList<>();
-        sliderEvents.add(new ComponentEvent("change", "值改变时触发（使用鼠标拖曳时，只在松开鼠标时触发）", "(value)"));
-        sliderEvents.add(new ComponentEvent("input", "数据变化时实时触发", "(value)"));
-        sliderEvents.add(new ComponentEvent("update:modelValue", "modelValue 变化时触发", "(value)"));
-
+        sliderEvents.add(new ComponentEvent("change", "值改变时触发（使用鼠标拖曳时，只在松开鼠标后触发）", "Function(value: Arrayable<number>) => boolean"));
+        sliderEvents.add(new ComponentEvent("input", "数据改变时触发（使用鼠标拖曳时，活动过程实时触发）", "Function(value: Arrayable<number>) => boolean"));
 
         addComponent("el-slider", "滑块", "<el-slider v-model=\"value\"/>", sliderAttributes, sliderEvents, new ArrayList<>());
+
+        //TODO
 
 // el-time-picker 时间选择器
         List<ComponentAttribute> timePickerAttributes = new ArrayList<>();

@@ -19,9 +19,9 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
 
     private static final Pattern EL_TAG_PATTERN = Pattern.compile("<(el-[a-zA-Z0-9-]+)");
 
-    private static final String TABLE_STYLE = "border-top-style:dashed;border-top-width:1px;border-left-style:dashed;border-left-width:1px;width:100%;border-spacing:0px;border-collapse:collapse;";
+    private static final String TABLE_STYLE = "border-top-style:dashed;border-top-width:1px;border-left-style:dashed;border-left-width:1px;width:100%;border-spacing:0px;border-collapse:collapse;table-layout: fixed;";
     private static final String TD_STYLE = "border-right-style:dashed;border-right-width:1px;border-bottom-style:dashed;border-bottom-width:1px;border-spacing:0px;border-collapse:collapse;";
-    private static final String TD_WORD_WRAP = "word-break: keep-all;white-space:nowrap;";
+    private static final String TD_WORD_WRAP = "white-space: nowrap;word-break: keep-all;";
 
     @Nullable
     @Override
@@ -71,8 +71,6 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
         }
 
         StringBuilder sb = new StringBuilder();
-
-
         sb.append(b(component.name)).append(b("(")).append(b(component.tag)).append(b(")\n"));
 
         if (component.template != null && !component.template.isEmpty()) {
@@ -84,13 +82,15 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
         if (component.attrs != null && !component.attrs.isEmpty()) {
             sb.append(hr().toString());
             sb.append(p("Properties:").toString());
-            TableTag table1 = table(tbody(th("名称").withStyle(TD_STYLE),
+            TableTag table1 = table(tbody(th("名称").withStyle(TD_STYLE + TD_WORD_WRAP),
                     th("描述").withStyle(TD_STYLE),
-                    th("默认值").withStyle(TD_STYLE)))
+                    th("类型"),
+                    th("默认值").withStyle(TD_STYLE + TD_WORD_WRAP)))
                     .withStyle(TABLE_STYLE).attr("border", "0");
-            table1.with(each(component.attrs, attr -> tr(td(attr.name).withStyle(TD_STYLE),
-                    td(attr.description).withStyle(TD_STYLE),
-                    td(attr.defaultValue).withStyle(TD_STYLE))));
+            table1.with(each(component.attrs, attr -> tr(td(attr.name).withStyle(null != attr.name && attr.name.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(attr.description).withStyle(null != attr.description && attr.description.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(attr.type).withStyle(null != attr.description && attr.description.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(attr.defaultValue).withStyle(null != attr.defaultValue && attr.defaultValue.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE))));
 
             sb.append(table1.toString());
         }
@@ -103,9 +103,9 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
                     th("描述").withStyle(TD_STYLE),
                     th("类型").withStyle(TD_STYLE)))
                     .withStyle(TABLE_STYLE);
-            tableEvents.with(each(component.events, event -> tr(td(event.name).withStyle(TD_STYLE),
-                    td(event.description).withStyle(TD_STYLE),
-                    td(event.type).withStyle(TD_STYLE + TD_WORD_WRAP))));
+            tableEvents.with(each(component.events, event -> tr(td(event.name).withStyle(null != event.name && event.name.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(event.description).withStyle(null != event.description && event.description.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(event.type).withStyle(null != event.type && event.type.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE))));
             sb.append(tableEvents.toString());
         }
 
@@ -116,8 +116,8 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
             TableTag tableSlots = table(tbody(th("名称").withStyle(TD_STYLE),
                     th("描述").withStyle(TD_STYLE)))
                     .withStyle(TABLE_STYLE);
-            tableSlots.with(each(component.slots, slot -> tr(td(slot.name).withStyle(TD_STYLE + TD_WORD_WRAP),
-                    td(slot.description).withStyle(TD_STYLE))));
+            tableSlots.with(each(component.slots, slot -> tr(td(slot.name).withStyle(null != slot.name && slot.name.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(slot.description).withStyle(null != slot.description && slot.description.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE))));
             sb.append(tableSlots.toString());
         }
         // 指令
@@ -127,8 +127,8 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
             TableTag tableDirectives = table(tbody(th("名称").withStyle(TD_STYLE),
                     th("描述").withStyle(TD_STYLE)))
                     .withStyle(TABLE_STYLE);
-            tableDirectives.with(each(component.directives, directive -> tr(td(directive.name).withStyle(TD_STYLE + TD_WORD_WRAP),
-                    td(directive.description).withStyle(TD_STYLE))));
+            tableDirectives.with(each(component.directives, directive -> tr(td(directive.name).withStyle(null != directive.name && directive.name.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(directive.description).withStyle(null != directive.description && directive.description.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE))));
             sb.append(tableDirectives.toString());
         }
 
@@ -140,16 +140,12 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
                     th("描述").withStyle(TD_STYLE),
                     th("类型").withStyle(TD_STYLE)))
                     .withStyle(TABLE_STYLE);
-            tableExposes.with(each(component.exposes, expose -> tr(td(expose.name).withStyle(TD_STYLE + TD_WORD_WRAP),
-                    td(expose.description).withStyle(TD_STYLE), td(expose.type).withStyle(TD_STYLE + TD_WORD_WRAP))));
+            tableExposes.with(each(component.exposes, expose -> tr(td(expose.name).withStyle(null != expose.name && expose.name.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(expose.description).withStyle(null != expose.description && expose.description.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE),
+                    td(expose.type).withStyle(null != expose.type && expose.type.length() < 10 ? TD_STYLE + TD_WORD_WRAP : TD_STYLE))));
             sb.append(tableExposes.toString());
         }
 
         return sb.toString();
-    }
-
-    public static void main(String[] args) {
-        ElementPlusDocumentationProvider provider = new ElementPlusDocumentationProvider();
-        provider.buildHoverHtml("el-table");
     }
 }
