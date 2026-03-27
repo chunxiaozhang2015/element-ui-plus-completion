@@ -19,8 +19,8 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
 
     private static final Pattern EL_TAG_PATTERN = Pattern.compile("<(el-[a-zA-Z0-9-]+)");
 
-    private static final String TABLE_STYLE = "border-style:solid;border-width:1px;width:100%;border-spacing:0px;border-collapse:collapse;";
-    private static final String TD_STYLE = "border-style:solid;border-width:1px;border-spacing:0px;border-collapse:collapse;";
+    private static final String TABLE_STYLE = "border-top-style:dashed;border-top-width:1px;border-left-style:dashed;border-left-width:1px;width:100%;border-spacing:0px;border-collapse:collapse;";
+    private static final String TD_STYLE = "border-right-style:dashed;border-right-width:1px;border-bottom-style:dashed;border-bottom-width:1px;border-spacing:0px;border-collapse:collapse;";
     private static final String TD_WORD_WRAP = "word-break: keep-all;white-space:nowrap;";
 
     @Nullable
@@ -75,32 +75,24 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
 
         sb.append(b(component.name)).append(b("(")).append(b(component.tag)).append(b(")\n"));
 
-
-//        sb.append("<b>").append(component.name).append(" (").append(component.tag).append(")</b>\n\n");
-
         if (component.template != null && !component.template.isEmpty()) {
             sb.append("<b>Template:</b>\n");
             sb.append(component.template).append("\n\n");
         }
 
-
+        // 属性
         if (component.attrs != null && !component.attrs.isEmpty()) {
             sb.append(hr().toString());
             sb.append(p("Properties:").toString());
             TableTag table1 = table(tbody(th("名称").withStyle(TD_STYLE),
                     th("描述").withStyle(TD_STYLE),
                     th("默认值").withStyle(TD_STYLE)))
-                    .withStyle(TABLE_STYLE);
+                    .withStyle(TABLE_STYLE).attr("border", "0");
             table1.with(each(component.attrs, attr -> tr(td(attr.name).withStyle(TD_STYLE),
                     td(attr.description).withStyle(TD_STYLE),
                     td(attr.defaultValue).withStyle(TD_STYLE))));
 
             sb.append(table1.toString());
-
-//            sb.append(table(tbody(each(component.attrs, attr -> tr(td(attr.name).withStyle("border: 1px solid black;border-collapse: collapse;"),
-//                            td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;"))))
-//            sb.append(table(tbody(each(component.attrs, attr -> tr(td(attr.name).withStyle("border: 1px solid black;border-collapse: collapse;"),
-//                    td(attr.description).withStyle("border: 1px solid black;border-collapse: collapse;"))))).withStyle("border: 1px solid black;border-collapse: collapse;").toString());
         }
 
         // 事件
@@ -123,7 +115,7 @@ public class ElementPlusDocumentationProvider extends AbstractDocumentationProvi
             sb.append("<b>Slots:</b>\n");
             TableTag tableSlots = table(tbody(th("名称").withStyle(TD_STYLE),
                     th("描述").withStyle(TD_STYLE)))
-                    .withStyle(TD_STYLE);
+                    .withStyle(TABLE_STYLE);
             tableSlots.with(each(component.slots, slot -> tr(td(slot.name).withStyle(TD_STYLE + TD_WORD_WRAP),
                     td(slot.description).withStyle(TD_STYLE))));
             sb.append(tableSlots.toString());

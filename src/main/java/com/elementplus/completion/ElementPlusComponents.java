@@ -63,9 +63,9 @@ public class ElementPlusComponents {
         btnAttributes.add(new ComponentAttribute("icon", "图标组件", "string/component", "-"));
         btnAttributes.add(new ComponentAttribute("autofocus", "原生 autofocus 属性", "boolean", "false"));
         btnAttributes.add(new ComponentAttribute("native-type", "原生 type 属性", "enum", "button"));
-        btnAttributes.add(new ComponentAttribute("auto-insert-space", "两个中文字符之间自动插入空格(仅当文本长度为 2 且所有字符均为中文时才生效)", "boolean", "false"));
-        btnAttributes.add(new ComponentAttribute("color", "自定义按钮颜色, 并自动计算 hover 和 active 触发后的颜色", "string", "-"));
-        btnAttributes.add(new ComponentAttribute("dark", "dark 模式, 意味着自动设置 color 为 dark 模式的颜色", "boolean", "false"));
+        btnAttributes.add(new ComponentAttribute("auto-insert-space", "两个中文字符之间自动插入空格", "boolean", "false"));
+        btnAttributes.add(new ComponentAttribute("color", "自定义按钮颜色", "string", "-"));
+        btnAttributes.add(new ComponentAttribute("dark", "dark 模式", "boolean", "false"));
         btnAttributes.add(new ComponentAttribute("tag", "自定义元素标签", "string/component", "button"));
 
         List<ComponentEvent> btnEvents = new ArrayList<>();
@@ -80,11 +80,11 @@ public class ElementPlusComponents {
         btnSlots.add(new ComponentSlot("icon", "自定义图标组件"));
 
         List<ComponentExpose> btnExposes = new ArrayList<>();
-        btnExposes.add(new ComponentExpose("ref", "按钮 html 元素", "object Ref<HTMLButtonElement>"));
-        btnExposes.add(new ComponentExpose("size", "按钮尺寸", "object ComputedRef<''|'small'|'default'|'large'>"));
-        btnExposes.add(new ComponentExpose("type", "按钮类型", "object ComputedRef<''|'default'|'primary'|'success'|'warning'|'info'|'danger'|'text'>"));
-        btnExposes.add(new ComponentExpose("disabled", "按钮已禁用", "object ComputedRef<boolean>"));
-        btnExposes.add(new ComponentExpose("shouldAddSpace", "是否在两个字符之间插入空格", "object ComputedRef<boolean>"));
+        btnExposes.add(new ComponentExpose("ref", "按钮html元素", "Ref<HTMLButtonElement>"));
+        btnExposes.add(new ComponentExpose("size", "按钮尺寸", "ComputedRef<''|'small'|'default'|'large'>"));
+        btnExposes.add(new ComponentExpose("type", "按钮类型", "ComputedRef<''|'default'|'primary'|'success'...>"));
+        btnExposes.add(new ComponentExpose("disabled", "按钮已禁用", "ComputedRef<boolean>"));
+        btnExposes.add(new ComponentExpose("shouldAddSpace", "是否在两个字符之间插入空格", "ComputedRef<boolean>"));
 
         addComponent("el-button", "按钮", "<el-button>按钮文字</el-button>", btnAttributes, btnEvents, btnSlots, new ArrayList<>(), btnExposes);
 
@@ -94,52 +94,52 @@ public class ElementPlusComponents {
         inputAttributes.add(new ComponentAttribute("model-modifiers", "v-model修饰符", "Object", "-"));
         inputAttributes.add(new ComponentAttribute("placeholder", "输入框占位文本", "string", "-"));
         inputAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
-        inputAttributes.add(new ComponentAttribute("clearable", "是否显示清除按钮，只有当 type 不是 textarea时生效", "boolean", "false"));
+        inputAttributes.add(new ComponentAttribute("clearable", "是否显示清除按钮，只有当type不是 textarea时生效", "boolean", "false"));
         inputAttributes.add(new ComponentAttribute("show-password", "是否显示切换密码图标", "boolean", "false"));
         inputAttributes.add(new ComponentAttribute("maxlength", "原生属性，最大输入长度", "string/number", "-"));
         inputAttributes.add(new ComponentAttribute("prefix-icon", "自定义前缀图标", "string/component", "-"));
         inputAttributes.add(new ComponentAttribute("suffix-icon", "自定义后缀图标", "string/component", "-"));
 
 
-        inputAttributes.add(new ComponentAttribute("rows", "输入框行数，仅 type 为 'textarea' 时有效", "number", "-"));
-        inputAttributes.add(new ComponentAttribute("autosize", "textarea 高度是否自适应，仅 type 为 'textarea' 时生效。 可以接受一个对象，比如: { minRows: 2, maxRows: 6 }", "boolean/onject", "-"));
-        inputAttributes.add(new ComponentAttribute("autocomplete", "原生 autocomplete 属性", "string", "off"));
-        inputAttributes.add(new ComponentAttribute("name", "等价于原生 input name 属性", "string", "-"));
-        inputAttributes.add(new ComponentAttribute("readonly", "原生 readonly 属性，是否只读", "boolean", "false"));
-        inputAttributes.add(new ComponentAttribute("max", "原生 max 属性，设置最大值", "-", ""));
+        inputAttributes.add(new ComponentAttribute("rows", "输入框行数，仅type为'textarea'时有效", "number", "-"));
+        inputAttributes.add(new ComponentAttribute("autosize", "textarea 高度是否自适应，仅type为'textarea'时生效。可以接受一个对象，比如: { minRows: 2, maxRows: 6 }", "boolean/onject", "-"));
+        inputAttributes.add(new ComponentAttribute("autocomplete", "原生autocomplete属性", "string", "off"));
+        inputAttributes.add(new ComponentAttribute("name", "等价于原生input name属性", "string", "-"));
+        inputAttributes.add(new ComponentAttribute("readonly", "原生readonly属性，是否只读", "boolean", "false"));
+        inputAttributes.add(new ComponentAttribute("max", "原生max属性，设置最大值", "-", ""));
         inputAttributes.add(new ComponentAttribute("min", "原生min属性，设置最小值", "-", ""));
         inputAttributes.add(new ComponentAttribute("step", "原生属性，设置输入字段的合法数字间隔", ":::", "-"));
         inputAttributes.add(new ComponentAttribute("resize", "控制是否能被用户缩放", "enum", "-"));
-        inputAttributes.add(new ComponentAttribute("label", "等价于原生 input aria-label 属性", "enum", "-"));
-        inputAttributes.add(new ComponentAttribute("input-style", "input 元素或 textarea 元素的 style", "string/object", "{}"));
+        inputAttributes.add(new ComponentAttribute("label", "等价于原生input aria-label属性", "enum", "-"));
+        inputAttributes.add(new ComponentAttribute("input-style", "input元素或textarea元素的style", "string/object", "{}"));
         inputAttributes.add(new ComponentAttribute("class", "css类", "string", "-"));
 
         List<ComponentEvent> inputEvents = new ArrayList<>();
         inputEvents.add(new ComponentEvent("focus", "当选择器的输入框获得焦点时触发", "Function(event: FocusEvent) => void"));
         inputEvents.add(new ComponentEvent("blur", "当选择器的输入框失去焦点时触发", "Function(event: FocusEvent) => void"));
-        inputEvents.add(new ComponentEvent("change", "仅当 modelValue 改变时，当输入框失去焦点或用户按Enter时触发", "Function(value: string | number, evt?: Event) => void"));
+        inputEvents.add(new ComponentEvent("change", "仅当 modelValue 改变时，当输入框失去焦点或用户按Enter时触发", "Function(value:string|number,evt?:Event)=>void"));
         inputEvents.add(new ComponentEvent("input", "在 Input 值改变时触发", "Function(value: string | number) => void"));
         inputEvents.add(new ComponentEvent("clear", "在点击由 clearable 属性生成的清空按钮时触发", "Function(evt?: MouseEvent) => void"));
 
         List<ComponentSlot> inputSlots = new ArrayList<>();
-        inputSlots.add(new ComponentSlot("prefix", "输入框头部内容，只对非 type=\"textarea\" 有效"));
-        inputSlots.add(new ComponentSlot("suffix", "输入框尾部内容，只对非 type=\"textarea\" 有效"));
-        inputSlots.add(new ComponentSlot("prepend", "输入框前置内容，只对非 type=\"textarea\" 有效"));
-        inputSlots.add(new ComponentSlot("append", "输入框后置内容，只对非 type=\"textarea\" 有效"));
-        inputSlots.add(new ComponentSlot("password-icon", "作为输入密码图标的内容，仅在 show-password 为 true 时生效。 作用域变量为 { visible: boolean }"));
+        inputSlots.add(new ComponentSlot("prefix", "输入框头部内容，只对非type=\"textarea\"有效"));
+        inputSlots.add(new ComponentSlot("suffix", "输入框尾部内容，只对非type=\"textarea\"有效"));
+        inputSlots.add(new ComponentSlot("prepend", "输入框前置内容，只对非type=\"textarea\"有效"));
+        inputSlots.add(new ComponentSlot("append", "输入框后置内容，只对非type=\"textarea\"有效"));
+        inputSlots.add(new ComponentSlot("password-icon", "作为输入密码图标的内容，仅在show-password为true时生效。作用域变量为{ visible: boolean }"));
 
 
         List<ComponentExpose> inputExposes = new ArrayList<>();
         inputExposes.add(new ComponentExpose("blur", "使 input 失去焦点", "Function () => void"));
         inputExposes.add(new ComponentExpose("clear", "清除 input 值", "Function () => void"));
         inputExposes.add(new ComponentExpose("focus", "使 input 获取焦点", "Function () => void"));
-        inputExposes.add(new ComponentExpose("inptu", "Input HTML 元素", "object Ref<HTMLInputElement>"));
-        inputExposes.add(new ComponentExpose("ref", "HTML元素 input 或 textarea", "object Ref<HTMLInputElement | HTMLTextAreaElement>"));
+        inputExposes.add(new ComponentExpose("inptu", "Input HTML 元素", "Ref<HTMLInputElement>"));
+        inputExposes.add(new ComponentExpose("ref", "HTML元素 input 或 textarea", "Ref<HTMLInputElement|HTMLTextAreaElement>"));
         inputExposes.add(new ComponentExpose("resizeTextarea", "改变 textarea 大小", "Function () => void"));
         inputExposes.add(new ComponentExpose("select", "选中 input 中的文字", "Function () => void"));
-        inputExposes.add(new ComponentExpose("textarea", "HTML textarea 元素", "object Ref<HTMLTextAreaElement>"));
-        inputExposes.add(new ComponentExpose("textareaStyle", "textarea 的样式", "object Ref<StyleValue>"));
-        inputExposes.add(new ComponentExpose("isComposing", "是否是输入 composing 状态", "object Ref<boolean>"));
+        inputExposes.add(new ComponentExpose("textarea", "HTML textarea 元素", "Ref<HTMLTextAreaElement>"));
+        inputExposes.add(new ComponentExpose("textareaStyle", "textarea 的样式", "Ref<StyleValue>"));
+        inputExposes.add(new ComponentExpose("isComposing", "是否是输入 composing 状态", "Ref<boolean>"));
 
         addComponent("el-input", "输入框", "<el-input v-model=\"input\" placeholder=\"请输入内容\"></el-input>", inputAttributes, inputEvents, inputSlots, new ArrayList<>(), inputExposes);
 
@@ -149,46 +149,46 @@ public class ElementPlusComponents {
         selectAttributes.add(new ComponentAttribute("placeholder", "占位符，默认为“Select”", "string", "-"));
         selectAttributes.add(new ComponentAttribute("disabled", "是否禁用", "boolean", "false"));
         selectAttributes.add(new ComponentAttribute("multiple", "是否多选", "boolean", "false"));
-        selectAttributes.add(new ComponentAttribute("filterable", "Select 组件是否可筛选", "boolean", "false"));
+        selectAttributes.add(new ComponentAttribute("filterable", "Select组件是否可筛选", "boolean", "false"));
         selectAttributes.add(new ComponentAttribute("clearable", "是否可以清空选项", "boolean", "false"));
         selectAttributes.add(new ComponentAttribute("collapse-tags", "多选时是否将选中值按文字的形式展示", "boolean", "false"));
-        selectAttributes.add(new ComponentAttribute("multiple-limit", "multiple 属性设置为true时，代表多选场景下用户最多可以选择的项目数，为 0 则不限制", "number", "0"));
-        selectAttributes.add(new ComponentAttribute("autocomplete", "Select 输入框的原生 autocomplete 属性", "string", "off"));
+        selectAttributes.add(new ComponentAttribute("multiple-limit", "multiple属性设置为true时，代表多选场景下用户最多可以选择的项目数，为0则不限制", "number", "0"));
+        selectAttributes.add(new ComponentAttribute("autocomplete", "Select输入框的原生autocomplete属性", "string", "off"));
         selectAttributes.add(new ComponentAttribute("automatic-dropdown", "对于不可搜索的 Select，是否在输入框获得焦点后自动弹出选项菜单", "boolean", "false"));
-        selectAttributes.add(new ComponentAttribute("filter-method", "自定义筛选方法的第一个参数是当前输入的值。 只有当 filterable 设置为 true 时才会生效。", "Function(query: string) => void", "-"));
+        selectAttributes.add(new ComponentAttribute("filter-method", "自定义筛选方法的第一个参数是当前输入的值。只有当filterable 设置为true时才会生效。", "Function(query: string)=>void", "-"));
         selectAttributes.add(new ComponentAttribute("remote", "其中的选项是否从服务器远程加载", "boolean", "false"));
-        selectAttributes.add(new ComponentAttribute("remote-method", "当输入值发生变化时触发的函数。 它的参数就是当前的输入值。 当filterable设置为 true 时才会生效", "Function(query: string) => void", "-"));
+        selectAttributes.add(new ComponentAttribute("remote-method", "当输入值发生变化时触发的函数。它的参数就是当前的输入值。当filterable设置为true时才会生效", "Function(query:string)=>void", "-"));
         selectAttributes.add(new ComponentAttribute("loading", "是否正在从远程获取数据", "boolean", "false"));
         selectAttributes.add(new ComponentAttribute("loading-text", "从服务器加载数据时显示的文本，默认为“Loading”", "string", "-"));
-        selectAttributes.add(new ComponentAttribute("no-match-text", "搜索条件无匹配时显示的文字，也可以使用 empty 插槽设置，默认是 “No matching data'”", "string", "-"));
+        selectAttributes.add(new ComponentAttribute("no-match-text", "搜索条件无匹配时显示的文字，也可以使用empty插槽设置，默认是“No matching data'”", "string", "-"));
         selectAttributes.add(new ComponentAttribute("no-data-text", "无选项时显示的文字，也可以使用 empty 插槽设置自定义内容，默认是 “No data”", "string", "-"));
-        selectAttributes.add(new ComponentAttribute("popper-class", "为 Select 下拉菜单和标签提示设置自定义类名", "string", "-"));
+        selectAttributes.add(new ComponentAttribute("popper-class", "为Select下拉菜单和标签提示设置自定义类名", "string", "-"));
 //        selectAttributes.add(new ComponentAttribute("popper-append-to-body", null, null, "-"));
 //        selectAttributes.add(new ComponentAttribute("popper-width", null, null, "-"));
 
 
         List<ComponentEvent> selectEvents = new ArrayList<>();
-        selectEvents.add(new ComponentEvent("change", "值改变", "Function(value: string | number, evt?: Event) => void"));
-        selectEvents.add(new ComponentEvent("visible-change", "可视度改变", "Function(value: string | number, evt?: Event) => void"));
+        selectEvents.add(new ComponentEvent("change", "值改变", "Function(value:string|number,evt?:Event)=>void"));
+        selectEvents.add(new ComponentEvent("visible-change", "可视度改变", "Function(value:string|number,evt?:Event)=>void"));
         selectEvents.add(new ComponentEvent("remove-tag", null, null));
         selectEvents.add(new ComponentEvent("clear", null, null));
         selectEvents.add(new ComponentEvent("focus", null, null));
         selectEvents.add(new ComponentEvent("blur", null, null));
 
         List<ComponentSlot> selectSlots = new ArrayList<>();
-        selectSlots.add(new ComponentSlot("default", "option 组件列表"));
+        selectSlots.add(new ComponentSlot("default", "option组件列表"));
         selectSlots.add(new ComponentSlot("header", "下拉列表顶部的内容"));
         selectSlots.add(new ComponentSlot("footer", "下拉列表底部的内容"));
         selectSlots.add(new ComponentSlot("prefix", "Select 组件头部内容"));
         selectSlots.add(new ComponentSlot("empty", "无选项时的列表"));
-        selectSlots.add(new ComponentSlot("tag", "作为 Select 组件的内容时，子标签 data、selectDisabled 和 deleteTag 是在版本 2.10.3 中新增的。"));
-        selectSlots.add(new ComponentSlot("loading", "select 组件自定义 loading内容"));
-        selectSlots.add(new ComponentSlot("label", "select 组件自定义标签内容 index 引入于2.11.2"));
+        selectSlots.add(new ComponentSlot("tag", "作为Select 组件的内容时，子标签 data、selectDisabled和deleteTag是在版本2.10.3中新增的。"));
+        selectSlots.add(new ComponentSlot("loading", "select组件自定义loading内容"));
+        selectSlots.add(new ComponentSlot("label", "select组件自定义标签内容index 引入于2.11.2"));
 
         List<ComponentExpose> selectExposes = new ArrayList<>();
-        selectExposes.add(new ComponentExpose("focus", "使选择器的输入框获取焦点", "Function () => void"));
-        selectExposes.add(new ComponentExpose("blur", "使选择器的输入框失去焦点，并隐藏下拉框", "Function () => void"));
-        selectExposes.add(new ComponentExpose("selectedLabel", "获取当前选中的标签", "object ComputedRef<string | string[]>"));
+        selectExposes.add(new ComponentExpose("focus", "使选择器的输入框获取焦点", "Function()=>void"));
+        selectExposes.add(new ComponentExpose("blur", "使选择器的输入框失去焦点，并隐藏下拉框", "Function()=>void"));
+        selectExposes.add(new ComponentExpose("selectedLabel", "获取当前选中的标签", "ComputedRef<string|string[]>"));
 
         addComponent("el-select", "选择器", "<el-select v-model=\"value\" placeholder=\"请选择\">\n  <el-option label=\"选项1\" value=\"1\"/>\n</el-select>",
                 selectAttributes, selectEvents, selectSlots, new ArrayList<>(), selectExposes);
